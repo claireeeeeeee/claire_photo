@@ -67,3 +67,9 @@ Upload the **contents** of this folder to the root of a public GitHub repository
 - `data/*.json`: GitHub-managed public content.
 - `supabase/schema.sql`: SQL tables and Row Level Security.
 - `supabase/functions/shoot-access/index.ts`: guest code access and authenticated admin event writes.
+
+## Wardrobe import (服装道具整理)
+
+- Done with the Claude Code skill `xixi-wardrobe-import` (`~/.claude/skills/xixi-wardrobe-import`): reads item names from shopping-app order screenshots (PNG), pairs them with product photos (JPG) by content, compresses photos to `assets/wardrobe/<id>/product-N.webp`, writes `data/items.json`, then moves the used originals to the Trash.
+- Item fields: `id, name(_en), category (服装/道具), subcategory(_en) (second-level filter), type(_en), color(_en), size(_en), description(_en), suitable_for[], image, images[], look, shots[], platform, available`.
+- `shots[]` is reserved for photos later taken with the item (first one shows in the 效果 slot; all show in the detail view).

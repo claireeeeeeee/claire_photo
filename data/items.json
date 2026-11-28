@@ -1,8 +1,462 @@
 [
-  {"id":"jk-01","name":"JK 制服","category":"服装","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
-  {"id":"lolita-01","name":"Lolita 裙","category":"服装","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
-  {"id":"hanfu-01","name":"汉服","category":"服装","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
-  {"id":"cat-ears","name":"猫耳发箍","category":"道具","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
-  {"id":"umbrella","name":"油纸伞","category":"道具","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
-  {"id":"bouquet","name":"花束","category":"道具","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true}
+  {
+    "id": "lolita-train-overskirt-white",
+    "name": "白色拖尾后托",
+    "name_en": "White tulle train overskirt",
+    "category": "服装",
+    "subcategory": "裙装",
+    "color": "白色",
+    "size": "前 40cm / 后 90cm",
+    "description": "蓬蓬纱拖尾，系在腰后，花嫁感拉满",
+    "description_en": "Fluffy tulle train tied at the back — instant bridal vibes",
+    "suitable_for": [
+      "JK / Lolita / 汉服",
+      "Cos",
+      "生日"
+    ],
+    "image": "assets/wardrobe/lolita-train-overskirt-white/product-1.webp",
+    "images": [
+      "assets/wardrobe/lolita-train-overskirt-white/product-1.webp",
+      "assets/wardrobe/lolita-train-overskirt-white/product-2.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true,
+    "subcategory_en": "Skirts",
+    "type": "拖尾后托",
+    "type_en": "Train overskirt",
+    "color_en": "White",
+    "size_en": "Front 40cm / back 90cm"
+  },
+  {
+    "id": "led-cyber-glasses",
+    "name": "赛博发光眼镜",
+    "name_en": "LED cyber glasses",
+    "subcategory": "配饰",
+    "subcategory_en": "Accessories",
+    "type": "发光眼镜",
+    "type_en": "LED glasses",
+    "color": "七彩渐变",
+    "color_en": "Rainbow fade",
+    "size": "",
+    "size_en": "",
+    "description": "七彩灯光慢慢变色，赛博朋克夜景必备",
+    "description_en": "Rainbow lights that slowly shift — perfect for cyberpunk night shots",
+    "category": "服装",
+    "suitable_for": [
+      "Cos",
+      "漫展"
+    ],
+    "image": "assets/wardrobe/led-cyber-glasses/product-1.webp",
+    "images": [
+      "assets/wardrobe/led-cyber-glasses/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "clear-bubble-balloons",
+    "name": "透明波波球",
+    "name_en": "Clear bubble balloons",
+    "subcategory": "氛围道具",
+    "subcategory_en": "Mood props",
+    "type": "波波球",
+    "type_en": "Bubble balloons",
+    "color": "透明",
+    "color_en": "Clear",
+    "size": "",
+    "size_en": "",
+    "description": "一堆透明球围着拍，梦幻又出片",
+    "description_en": "Surround yourself with clear bubbles for a dreamy shot",
+    "category": "道具",
+    "suitable_for": [
+      "日常写真",
+      "生日",
+      "情侣闺蜜"
+    ],
+    "image": "assets/wardrobe/clear-bubble-balloons/product-1.webp",
+    "images": [
+      "assets/wardrobe/clear-bubble-balloons/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "floating-lotus-lamp",
+    "name": "悬浮莲花灯",
+    "name_en": "Floating lotus lamp",
+    "subcategory": "灯光道具",
+    "subcategory_en": "Light props",
+    "type": "莲花灯",
+    "type_en": "Lotus lamp",
+    "color": "冷白光",
+    "color_en": "Cool white light",
+    "size": "",
+    "size_en": "",
+    "description": "手心捧着发光的莲花，古风清冷感",
+    "description_en": "A glowing lotus in your palm — cool, ethereal and classical",
+    "category": "道具",
+    "suitable_for": [
+      "Cos",
+      "JK / Lolita / 汉服"
+    ],
+    "image": "assets/wardrobe/floating-lotus-lamp/product-1.webp",
+    "images": [
+      "assets/wardrobe/floating-lotus-lamp/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "cake-candle-rings",
+    "name": "蛋糕蜡烛戒指",
+    "name_en": "Cake candle rings",
+    "subcategory": "生日道具",
+    "subcategory_en": "Birthday props",
+    "type": "蛋糕戒指",
+    "type_en": "Cake ring",
+    "color": "白色 + 粉色",
+    "color_en": "White + pink",
+    "size": "",
+    "size_en": "",
+    "description": "戴在手指上的小蛋糕，可以点蜡烛",
+    "description_en": "A tiny cake on your finger — you can even light the candle",
+    "category": "道具",
+    "suitable_for": [
+      "生日"
+    ],
+    "image": "assets/wardrobe/cake-candle-rings/product-1.webp",
+    "images": [
+      "assets/wardrobe/cake-candle-rings/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "orange-flower-crown",
+    "name": "橙色花环",
+    "name_en": "Orange flower crown",
+    "subcategory": "头饰",
+    "subcategory_en": "Headwear",
+    "type": "花环头箍",
+    "type_en": "Flower crown",
+    "color": "橙色",
+    "color_en": "Orange",
+    "size": "",
+    "size_en": "",
+    "description": "仿真花头环，森系仙女感",
+    "description_en": "Faux-flower crown for a forest-fairy look",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "JK / Lolita / 汉服",
+      "生日"
+    ],
+    "image": "assets/wardrobe/orange-flower-crown/product-1.webp",
+    "images": [
+      "assets/wardrobe/orange-flower-crown/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "gold-confetti",
+    "name": "金色亮片",
+    "name_en": "Gold confetti",
+    "subcategory": "氛围道具",
+    "subcategory_en": "Mood props",
+    "type": "亮片彩带",
+    "type_en": "Confetti",
+    "color": "金色",
+    "color_en": "Gold",
+    "size": "",
+    "size_en": "",
+    "description": "撒出来金光闪闪，庆祝氛围拉满",
+    "description_en": "Toss it up for a shower of gold — instant celebration",
+    "category": "道具",
+    "suitable_for": [
+      "生日",
+      "毕业",
+      "团片"
+    ],
+    "image": "assets/wardrobe/gold-confetti/product-1.webp",
+    "images": [
+      "assets/wardrobe/gold-confetti/product-1.webp",
+      "assets/wardrobe/gold-confetti/product-2.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "blue-hydrangeas",
+    "name": "蓝色绣球花",
+    "name_en": "Blue hydrangeas",
+    "subcategory": "花束",
+    "subcategory_en": "Bouquets",
+    "type": "仿真绣球",
+    "type_en": "Faux hydrangeas",
+    "color": "深蓝",
+    "color_en": "Deep blue",
+    "size": "整高 60cm · 花头直径 16cm",
+    "size_en": "60 cm tall · 16 cm heads",
+    "description": "大朵绣球，抱在怀里很上镜",
+    "description_en": "Big hydrangeas that look great in your arms",
+    "category": "道具",
+    "suitable_for": [
+      "日常写真",
+      "情侣闺蜜",
+      "毕业"
+    ],
+    "image": "assets/wardrobe/blue-hydrangeas/product-1.webp",
+    "images": [
+      "assets/wardrobe/blue-hydrangeas/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "red-rose-bouquet",
+    "name": "红玫瑰花束",
+    "name_en": "Red rose bouquet",
+    "subcategory": "花束",
+    "subcategory_en": "Bouquets",
+    "type": "仿真玫瑰",
+    "type_en": "Faux roses",
+    "color": "红色",
+    "color_en": "Red",
+    "size": "",
+    "size_en": "",
+    "description": "仿真红玫瑰，告白和生日都合适",
+    "description_en": "Faux red roses — for confessions and birthdays alike",
+    "category": "道具",
+    "suitable_for": [
+      "情侣闺蜜",
+      "生日",
+      "日常写真"
+    ],
+    "image": "assets/wardrobe/red-rose-bouquet/product-1.webp",
+    "images": [
+      "assets/wardrobe/red-rose-bouquet/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "punk-leather-gloves",
+    "name": "朋克皮手套",
+    "name_en": "Punk leather gloves",
+    "subcategory": "配饰",
+    "subcategory_en": "Accessories",
+    "type": "半指手套 + 铆钉手环",
+    "type_en": "Fingerless gloves + studded cuff",
+    "color": "黑色",
+    "color_en": "Black",
+    "size": "",
+    "size_en": "",
+    "description": "半指皮手套配铆钉手环，酷飒辣妹风",
+    "description_en": "Fingerless leather gloves with a studded cuff — bold and edgy",
+    "category": "服装",
+    "suitable_for": [
+      "Cos",
+      "漫展"
+    ],
+    "image": "assets/wardrobe/punk-leather-gloves/product-1.webp",
+    "images": [
+      "assets/wardrobe/punk-leather-gloves/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "floral-bridal-veil",
+    "name": "花朵头纱",
+    "name_en": "Floral bridal veil",
+    "subcategory": "头纱",
+    "subcategory_en": "Veils",
+    "type": "单层花朵钉珠头纱",
+    "type_en": "Single-layer beaded floral veil",
+    "color": "白色",
+    "color_en": "White",
+    "size": "3 米",
+    "size_en": "3 m",
+    "description": "3 米长的花朵钉珠头纱，新娘感写真",
+    "description_en": "A 3-metre beaded floral veil for bridal-style portraits",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "情侣闺蜜",
+      "Cos"
+    ],
+    "image": "assets/wardrobe/floral-bridal-veil/product-1.webp",
+    "images": [
+      "assets/wardrobe/floral-bridal-veil/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true,
+    "shots_demo": 3
+  },
+  {
+    "id": "knitted-flower-clips",
+    "name": "毛线花朵发夹",
+    "name_en": "Knitted flower hair clips",
+    "subcategory": "头饰",
+    "subcategory_en": "Headwear",
+    "type": "发夹",
+    "type_en": "Hair clips",
+    "color": "多色",
+    "color_en": "Mixed colours",
+    "size": "",
+    "size_en": "",
+    "description": "彩色小花发夹，甜美可爱",
+    "description_en": "Colourful little flower clips — sweet and cute",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "JK / Lolita / 汉服",
+      "情侣闺蜜"
+    ],
+    "image": "assets/wardrobe/knitted-flower-clips/product-1.webp",
+    "images": [
+      "assets/wardrobe/knitted-flower-clips/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "blindfold-ribbons",
+    "name": "蒙眼丝带",
+    "name_en": "Blindfold ribbons",
+    "subcategory": "配饰",
+    "subcategory_en": "Accessories",
+    "type": "蒙眼丝带",
+    "type_en": "Blindfold ribbon",
+    "color": "黑蕾丝 / 黑缎面 / 白蕾丝 / 红缎面",
+    "color_en": "Black lace / black satin / white lace / red satin",
+    "size": "",
+    "size_en": "",
+    "description": "遮住眼睛的氛围感丝带，四种可选",
+    "description_en": "Moody eye ribbons in four styles",
+    "category": "服装",
+    "suitable_for": [
+      "Cos",
+      "日常写真"
+    ],
+    "image": "assets/wardrobe/blindfold-ribbons/product-1.webp",
+    "images": [
+      "assets/wardrobe/blindfold-ribbons/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "wolf-ear-headband",
+    "name": "狼耳发箍",
+    "name_en": "Wolf ear headband",
+    "subcategory": "头饰",
+    "subcategory_en": "Headwear",
+    "type": "兽耳发箍",
+    "type_en": "Animal-ear headband",
+    "color": "棕黑",
+    "color_en": "Brown & black",
+    "size": "",
+    "size_en": "",
+    "description": "毛茸茸的仿真狼耳，兽耳 Cos 用",
+    "description_en": "Fluffy faux wolf ears for animal-ear cosplay",
+    "category": "服装",
+    "suitable_for": [
+      "Cos",
+      "漫展"
+    ],
+    "image": "assets/wardrobe/wolf-ear-headband/product-1.webp",
+    "images": [
+      "assets/wardrobe/wolf-ear-headband/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "lace-veil-gloves-set",
+    "name": "鬼新娘头纱手袖",
+    "name_en": "Lace veil & gloves set",
+    "subcategory": "头纱",
+    "subcategory_en": "Veils",
+    "type": "头纱 + 手袖",
+    "type_en": "Veil + gloves",
+    "color": "白色",
+    "color_en": "White",
+    "size": "",
+    "size_en": "",
+    "description": "白色蕾丝头纱配手袖，鬼新娘或哥特风",
+    "description_en": "White lace veil with gloves — ghost-bride or gothic style",
+    "category": "服装",
+    "suitable_for": [
+      "Cos",
+      "漫展"
+    ],
+    "image": "assets/wardrobe/lace-veil-gloves-set/product-1.webp",
+    "images": [
+      "assets/wardrobe/lace-veil-gloves-set/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
+    "available": true
+  }
 ]

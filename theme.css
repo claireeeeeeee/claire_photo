@@ -316,3 +316,138 @@ nav a[aria-current]{color:var(--blush)}
   .nav nav .textbtn{align-self:flex-start;margin:6px 4px 2px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;font-weight:700}
 }
 .studio-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+/* 英文标题更长，字号小一点 */
+html[lang="en"] .hero h1{font-size:clamp(34px,3.9vw,56px)}
+@media(max-width:650px){html[lang="en"] .hero h1{font-size:32px}}
+.studio-prompt{margin-bottom:18px;display:grid;gap:12px}
+.studio-prompt textarea{width:100%;font:13px/1.55 ui-monospace,Menlo,monospace;padding:12px;resize:vertical;background:#fff}
+.studio-prompt .btn{justify-self:start}
+.pic-cycle{cursor:pointer}
+.pic-count{position:absolute;right:8px;bottom:8px;font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:2px 9px;pointer-events:none}
+
+/* 服装道具：详情弹窗 */
+.item-name{all:unset;cursor:pointer;font:inherit}
+.item-name:hover{color:var(--blush)}
+.item-name:focus-visible{outline:3px solid var(--blush);outline-offset:2px}
+.item-actions{display:flex;flex-wrap:wrap;gap:8px}
+.item-actions .btn{flex:1 1 auto}
+body.modal-open{overflow:hidden}
+.item-modal{position:fixed;inset:0;z-index:80;background:rgba(36,33,58,.5);display:grid;place-items:center;padding:20px;overflow:auto}
+.im-card{position:relative;width:min(880px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:var(--paper);border:var(--stroke) solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:24px}
+.im-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-size:16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.im-close:hover{background:var(--ink);color:#fff}
+.im-main{aspect-ratio:1;border:var(--stroke) solid var(--ink);overflow:hidden;background:#fff}
+.im-main img{width:100%;height:100%;object-fit:contain;display:block}
+.im-main .placeholder{height:100%}
+.im-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.im-thumb{width:64px;height:64px;padding:0;border:2px solid rgba(36,33,58,.25);background:#fff;cursor:pointer;overflow:hidden}
+.im-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.im-thumb.on{border-color:var(--blush);box-shadow:0 0 0 2px var(--blush)}
+.im-body{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.im-cat{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--ink);border-radius:999px;padding:2px 10px}
+.im-body h2{font:30px/1.2 var(--display);margin:0}
+.im-desc{margin:0;font-size:15px;line-height:1.6}
+.im-facts{margin:0;display:grid;gap:6px}
+.im-facts div{display:grid;grid-template-columns:48px 1fr;gap:10px;font-size:14px;padding-bottom:6px;border-bottom:1.5px dashed rgba(36,33,58,.18)}
+.im-facts dt{font-weight:700;color:var(--muted)}
+.im-facts dd{margin:0}
+.im-body h3{font-size:13px;font-weight:700;margin:0 0 6px;color:var(--muted)}
+.im-shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.im-shot-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--ink)}
+.im-orig summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.im-orig p{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.im-pick{margin-top:auto;align-self:flex-start}
+@media(max-width:700px){
+  .item-modal{padding:0;place-items:end center}
+  .im-card{grid-template-columns:1fr;gap:16px;padding:18px;max-height:92dvh;box-shadow:none;border-left:0;border-right:0;border-bottom:0;border-radius:22px 22px 0 0}
+  .im-pick{align-self:stretch}
+}
+
+/* 服装道具：购物车 */
+.cart-fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:8px;
+  padding:12px 16px 12px 14px;border:var(--stroke) solid var(--ink);border-radius:999px;background:var(--blush);color:#fff;font-family:inherit;font-size:15px;font-weight:700;line-height:1;
+  box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:box-shadow .12s,translate .12s}
+.cart-fab:active{translate:3px 3px;box-shadow:1px 1px 0 var(--ink)}
+.cart-fab svg{width:22px;height:22px}
+.cart-fab b{min-width:24px;height:24px;border-radius:999px;background:#fff;color:var(--ink);display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+.cart-fab.empty{background:var(--paper);color:var(--ink)}
+.cart-fab.empty b{background:var(--ink);color:#fff}
+.cart-drawer{position:fixed;inset:0;z-index:85;background:rgba(36,33,58,.45)}
+.cart-panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--paper);border-left:var(--stroke) solid var(--ink);display:flex;flex-direction:column}
+.cart-head{display:flex;align-items:baseline;gap:10px;padding:22px 64px 14px 22px;border-bottom:var(--stroke) solid var(--ink);position:relative}
+.cart-head h2{font:26px/1.2 var(--display);margin:0}
+.cart-x{top:16px;right:16px}
+.cart-list{list-style:none;margin:0;padding:8px 22px;overflow:auto;flex:1}
+.cart-row{display:grid;grid-template-columns:64px 1fr 34px;gap:12px;align-items:center;padding:12px 0;border-bottom:1.5px dashed rgba(36,33,58,.18)}
+.cart-pic{width:64px;height:64px;padding:0;border:2px solid var(--ink);background:#fff;overflow:hidden;cursor:pointer}
+.cart-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.cart-pic .placeholder{display:block;width:100%;height:100%}
+.cart-info{display:grid;gap:3px;min-width:0}
+.cart-name{all:unset;cursor:pointer;font-weight:700;font-size:15px}
+.cart-name:hover{color:var(--blush)}
+.cart-del{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);cursor:pointer;font-weight:700;color:var(--ink)}
+.cart-del:hover{background:var(--ink);color:#fff}
+.cart-empty{padding:40px 0;text-align:center;color:var(--muted)}
+.cart-foot{padding:16px 22px calc(18px + env(safe-area-inset-bottom));border-top:var(--stroke) solid var(--ink);display:grid;gap:10px}
+.cart-foot p{margin:0}
+.cart-foot .textbtn{justify-self:center}
+.cart-foot .btn:disabled{opacity:.45;cursor:default}
+@media(max-width:650px){.cart-fab-label{display:none}.cart-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}}
+/* 服装道具卡片：实物 / 效果两格同样大小 */
+.item-pics .pic .photo,.item-pics .pic .placeholder{height:auto;min-height:0;aspect-ratio:3/4}
+.item-modal{z-index:90}
+
+/* 服装道具：第二层分类 */
+#wardrobeFilters{margin-bottom:12px}
+.sub-filters{margin:0 0 30px;padding:10px 12px;border:2px dashed rgba(36,33,58,.25);border-radius:14px;gap:8px}
+.filter.sub{font-size:13px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
+.filter.sub small{font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:999px;display:inline-grid;place-items:center;background:rgba(36,33,58,.1);padding:0 5px}
+.filter.sub.active small{background:#fff;color:var(--ink)}
+.sub-filters{justify-content:flex-start}
+.studio-howto{margin-bottom:18px;display:grid;gap:10px}
+.studio-howto ol{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:15px;line-height:1.55}
+.studio-howto p{margin:0}
+
+/* 服装道具卡片：一张方形商品图完整展示 */
+.item-square{position:relative;margin:0;aspect-ratio:1/1;border:var(--stroke) solid var(--ink);background:#fff;overflow:hidden}
+.item-square img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s ease}
+.item-square .placeholder{width:100%;height:100%}
+.tile.item:hover .item-square img{transform:scale(1.03)}
+.shots-btn{position:absolute;left:10px;bottom:10px;border:2px solid var(--ink);border-radius:999px;background:var(--blush);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:5px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.shots-btn:active{translate:2px 2px;box-shadow:none}
+.shot-demo{aspect-ratio:3/4;border:2px solid var(--ink);position:relative}
+.shot-demo span{position:absolute;left:6px;top:6px;font-size:11px;font-weight:700;background:var(--ink);color:#fff;padding:1px 6px}
+.im-shot-grid>*{min-width:0}
+.im-shot-grid .shot-demo{height:auto;width:100%}
+
+/* 样片按钮：叠起来的几张小照片 */
+.shots-btn{display:flex;align-items:flex-end;gap:8px;padding:0;background:none;border:0;box-shadow:none;left:12px;bottom:12px}
+.shots-btn:active{translate:none}
+.shots-stack{position:relative;width:52px;height:56px;display:block}
+.shots-stack i{position:absolute;left:6px;top:4px;width:38px;height:46px;background:#fff center/cover no-repeat;border:3px solid #fff;outline:1.5px solid var(--ink);
+  box-shadow:2px 3px 0 rgba(36,33,58,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.shots-stack i.demo{background-color:var(--tone);background-image:radial-gradient(rgba(214,72,120,.28) 1.1px,transparent 1.3px);background-size:6px 6px}
+.shots-stack i:nth-child(1){transform:rotate(-12deg) translate(-6px,2px)}
+.shots-stack i:nth-child(2){transform:rotate(6deg) translate(5px,0)}
+.shots-stack i:nth-child(3){transform:rotate(-2deg)}
+.shots-btn:hover .shots-stack i:nth-child(1),.shots-btn:focus-visible .shots-stack i:nth-child(1){transform:rotate(-20deg) translate(-12px,2px)}
+.shots-btn:hover .shots-stack i:nth-child(2),.shots-btn:focus-visible .shots-stack i:nth-child(2){transform:rotate(14deg) translate(12px,-2px)}
+.shots-btn:hover .shots-stack i:nth-child(3),.shots-btn:focus-visible .shots-stack i:nth-child(3){transform:rotate(-2deg) translateY(-6px)}
+.shots-label{font-size:12px;font-weight:700;color:#fff;background:var(--blush);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+.shots-btn{left:14px;bottom:18px;gap:10px}
+.shots-stack{width:66px;height:70px}
+.shots-stack i{left:8px;top:4px;width:48px;height:58px}
+.shots-label{font-size:13px;padding:4px 11px}
+.shots-btn{bottom:26px;left:16px}
+
+/* 服装道具：按「适合拍」多选标签 */
+#wardrobeSubFilters:not(.hidden){margin-bottom:14px}
+.tag-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 28px}
+.tag-filter-label{font-size:13px;font-weight:700;color:var(--muted);margin-right:2px}
+.tag-chip{font:inherit;font-size:13px;padding:5px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.tag-chip::before{content:"＋ ";font-weight:700}
+.tag-chip.on{background:var(--blush);color:#fff;border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.tag-chip.on::before{content:"✓ "}
+.tag-clear{font-size:13px;text-decoration:underline}
+.empty-note{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}

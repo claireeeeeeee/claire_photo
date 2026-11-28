@@ -33,61 +33,41 @@
           }, '-=0.25');
       }
 
-      // 地图：从下方浮上来
-      gsap.from('#home .home-map .mapbox', {
-        y: 40, autoAlpha: 0, duration: 0.6, ease: 'power3.out',
-        scrollTrigger: { trigger: '#home .home-map', start: 'top 82%', once: true }
-      });
-      // 套餐三行、服装道具一排：依次出现（内容由 app.js 异步生成）
-      whenReady('#homePackages .hp-row', function () {
-        gsap.from('#homePackages .hp-row', {
-          x: -30, autoAlpha: 0, duration: 0.5, ease: 'power3.out', stagger: 0.12,
-          scrollTrigger: { trigger: '#homePackages', start: 'top 85%', once: true }
-        });
-        gsap.from('#homeItems .hi', {
-          y: 30, rotation: function (i) { return i % 2 ? 4 : -4; }, autoAlpha: 0,
-          duration: 0.5, ease: 'back.out(1.8)', stagger: 0.07,
-          scrollTrigger: { trigger: '#homeItems', start: 'top 88%', once: true }
-        });
-        ScrollTrigger.refresh();
-      });
-
-      // 关于我们：卡片依次上浮淡入（只动 transform / opacity，手机上不卡）
-      whenReady('#aboutGrid .char', function () {
-        gsap.from('#aboutGrid .char, #aboutGrid .gear-share', {
-          y: 28, autoAlpha: 0, duration: 0.45, ease: 'power3.out', stagger: 0.1, force3D: true,
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: { trigger: '#aboutGrid', start: 'top 85%', once: true }
-        });
-        ScrollTrigger.refresh();
-      });
-    },
-
-    pricing: function () {
-      // 套餐卡：依次出现
-      whenReady('#packageList .pkg', function () {
-        // 先藏起来，进入视口再出场（只在允许动画时会执行到这里）
-        gsap.set('#packageList .pkg', { autoAlpha: 0 });
-        ScrollTrigger.batch('#packageList .pkg', {
-          start: 'top 88%',
-          once: true,
-          onEnter: function (cards) {
-            gsap.fromTo(cards, { y: 36, autoAlpha: 0 },
-              { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power3.out', stagger: 0.12 });
-          }
-        });
-        ScrollTrigger.refresh();
-      });
     }
   };
+
+
+  // ---------- 所有页面统一：往下滑时内容依次慢慢浮上来 ----------
+  var REVEAL = '.pagehead, .sec, p.lead, .home-map, .home-pkgs .hp-row, .home-items .hi, .chars > *, .series > h2, .pkg, .filters, .three > *, .detail, .panel, .banner, .svc-item, .rules > *, .dirs > *, .more';
+  function reveal(page) {
+    var els = gsap.utils.toArray(page.querySelectorAll(REVEAL)).filter(function (el) {
+      return !el.closest('.panels, .hero, #albumDetail.hidden') && !el.dataset.revealed;
+    });
+    els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
+    if (!els.length) return;
+    els.forEach(function (el) { el.dataset.revealed = '1'; });
+    gsap.set(els, { autoAlpha: 0, y: 44 });
+    ScrollTrigger.batch(els, {
+      start: 'top 92%',
+      once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, overwrite: true,
+          clearProps: 'transform,opacity,visibility' });
+      }
+    });
+  }
 
   function setupActive() {
     var page = document.querySelector('.page.active');
     if (!page) return;
     var id = page.id;
-    if (setups[id] && !done[id]) {
+    if (!done[id]) {
       done[id] = true;
-      mm.add('(prefers-reduced-motion: no-preference)', setups[id]);
+      mm.add('(prefers-reduced-motion: no-preference)', function () {
+        if (setups[id]) setups[id]();
+        // app.js 渲染完「关于我们」时，套餐、相册、服装也都已经渲染好了
+        whenReady('#aboutGrid .char', function () { reveal(page); ScrollTrigger.refresh(); });
+      });
     }
     ScrollTrigger.refresh();
   }

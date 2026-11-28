@@ -10,7 +10,9 @@
 
   // 把标题拆成单个字，保留换行
   var h1 = document.querySelector('#home .hero h1');
-  if (h1 && !h1.dataset.split) {
+  if (h1 && !h1.dataset.split && window.ClaireI18n) {
+    ClaireI18n.splitHero(h1, true);
+  } else if (h1 && !h1.dataset.split) {
     h1.setAttribute('aria-label', h1.textContent);
     var html = '';
     h1.childNodes.forEach(function (n) {
