@@ -1,1 +1,116 @@
-{"brand":"Claire Photography","currency":"NZD","prices":{"oneHour":30,"twoHours":50,"deposit":10,"retouched":2},"blockedWeekdaysMorning":[0,6],"blockedBeforeHour":13,"contact":{"wechat":"待填写","xiaohongshu":"待填写"},"notice":"页面价格为初始占位，请在公开前确认。"}
+{
+  "brand": "曦曦说神图有了",
+  "currency": "NZD",
+  "deposit": 10,
+  "photographers": [
+    {
+      "name": "陆汐曦",
+      "tags": "00年 · INFJ · 奥大PhD在读",
+      "avatar": "",
+      "gear": "Fujifilm X-T30 · 15–45mm / 50–230mm · iPhone 13 Pro"
+    },
+    {
+      "name": "西兰花",
+      "tags": "照片 · 视频",
+      "avatar": "",
+      "gear": "Panasonic G100 · 小米15 Pro 徕卡影像 · iPhone 15"
+    }
+  ],
+  "gearNote": "两个人的设备我们都会用，想用哪台都可以",
+  "series": [
+    {
+      "id": "solo",
+      "title": "单人陪拍",
+      "en": "SOLO",
+      "people": "1人",
+      "packages": [
+        {
+          "id": "indoor",
+          "name": "室内轻拍",
+          "sub": "室内日常",
+          "price": 40,
+          "hours": 1,
+          "shooters": 1,
+          "fit": "生日随拍、咖啡厅、室内日常、简单氛围写真",
+          "perHour": "$40"
+        },
+        {
+          "id": "solo-1",
+          "name": "单人 · 单机位",
+          "sub": "自然陪拍",
+          "price": 80,
+          "hours": 2,
+          "shooters": 1,
+          "fit": "户外写真、单人Cos正片、毕业照、个人主题拍摄",
+          "perHour": "$40"
+        },
+        {
+          "id": "solo-2",
+          "name": "单人 · 双机位",
+          "sub": "剧情创作",
+          "price": 140,
+          "hours": 2,
+          "shooters": 2,
+          "fit": "剧情向Cos正片、角色PV、氛围感主题创作、个人写真企划",
+          "perHour": "$70"
+        }
+      ]
+    },
+    {
+      "id": "duo",
+      "title": "双人陪拍",
+      "en": "DUO",
+      "people": "2人",
+      "packages": [
+        {
+          "id": "duo-1",
+          "name": "双人 · 单机位",
+          "sub": "互动跟拍",
+          "price": 100,
+          "hours": 2,
+          "shooters": 1,
+          "fit": "委托跟拍、情侣日常、闺蜜出游、双人互动随拍",
+          "perHour": "$25"
+        },
+        {
+          "id": "duo-2",
+          "name": "双人 · 双机位",
+          "sub": "CP正片",
+          "price": 180,
+          "hours": 2,
+          "shooters": 2,
+          "fit": "CP向Cos正片、双人剧情拍摄、情侣主题写真、双人创作企划",
+          "perHour": "$45"
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "title": "Cos团片",
+      "en": "GROUP",
+      "people": "3–4人",
+      "packages": [
+        {
+          "id": "group-1",
+          "name": "团片 · 单机位",
+          "sub": "多人合照",
+          "price": 160,
+          "hours": 4,
+          "shooters": 1,
+          "fit": "多人Cos团片、角色合照、好友主题拍摄、团体互动",
+          "perHour": "$10–13.33"
+        },
+        {
+          "id": "group-2",
+          "name": "团片 · 双机位",
+          "sub": "剧情团片",
+          "price": 280,
+          "hours": 4,
+          "shooters": 2,
+          "fit": "剧情向Cos团片、多人角色互动、主题企划、团体PV创作",
+          "perHour": "$17.50–23.33"
+        }
+      ]
+    }
+  ]
+}

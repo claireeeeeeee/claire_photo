@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多设备预览 · 曦曦说神图有了</title>
+<meta name="robots" content="noindex">
+<!-- 我的版本用的测试工具：手动切换电脑 / 平板 / 手机、客户版 / 我的版。客户打开网站是自动适配，不会看到这个页面 -->
+<style>
+  :root{--ink:#24213A;--bg:#D9DBE3;--blush:#FF6F9C}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);font:14px/1.4 -apple-system,"PingFang SC",sans-serif;color:var(--ink)}
+  .bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;background:#fff;border-bottom:2px solid var(--ink)}
+  .seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:7px 16px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+  .seg button+button{border-left:2px solid var(--ink)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  select,.replay{border:2px solid var(--ink);border-radius:999px;background:#fff;padding:7px 14px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+  .replay:hover{background:var(--blush);color:#fff}
+  .size{margin-left:auto;color:#5E5A74;font-variant-numeric:tabular-nums}
+  .stage{display:flex;justify-content:center;padding:24px 16px;min-height:calc(100% - 60px)}
+  .frame{background:#fff;border:2px solid var(--ink);transition:width .25s ease}
+  .frame iframe{display:block;width:100%;height:100%;border:0}
+  .desktop .frame{width:100%;max-width:1440px;height:calc(100vh - 110px)}
+  .phone .frame{width:410px;height:864px;max-height:calc(100vh - 110px);border-width:10px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 2px var(--ink)}
+  .tablet .frame{width:840px;height:calc(100vh - 110px);border-width:10px;border-radius:28px;overflow:hidden;box-shadow:0 0 0 2px var(--ink)}
+  :focus-visible{outline:3px solid var(--blush);outline-offset:2px}
+</style>
+</head>
+<body class="desktop">
+  <div class="bar">
+    <div class="seg" role="group" aria-label="设备">
+      <button type="button" data-dev="desktop" aria-pressed="true">电脑</button>
+      <button type="button" data-dev="tablet" aria-pressed="false">平板</button>
+      <button type="button" data-dev="phone" aria-pressed="false">手机</button>
+    </div>
+    <div class="seg" role="group" aria-label="版本"><button type="button" data-ver="" aria-pressed="true">客户版</button><button type="button" data-ver="?studio=1" aria-pressed="false">我的版</button></div>
+    <button type="button" class="replay" id="replay">重播</button>
+    <span class="size" id="size"></span>
+  </div>
+  <div class="stage"><div class="frame"><iframe id="site" title="网站预览" src="index.html?t=0"></iframe></div></div>
+<script>
+  var site = document.getElementById('site'), size = document.getElementById('size');
+  var ver = '';
+  var load = function () { site.src = 'index.html' + (ver ? ver + '&' : '?') + 't=' + Date.now(); };
+  document.querySelectorAll('[data-ver]').forEach(function (b) {
+    b.onclick = function () {
+      ver = b.dataset.ver;
+      document.querySelectorAll('[data-ver]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      load();
+    };
+  });
+  var showSize = function () { size.textContent = site.clientWidth + ' × ' + site.clientHeight; };
+  document.querySelectorAll('[data-dev]').forEach(function (b) {
+    b.onclick = function () {
+      document.body.className = b.dataset.dev;
+      document.querySelectorAll('[data-dev]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      setTimeout(showSize, 300);
+    };
+  });
+  document.getElementById('replay').onclick = load;
+  window.addEventListener('resize', showSize);
+  site.addEventListener('load', showSize);
+  load();
+</script>
+</body>
+</html>

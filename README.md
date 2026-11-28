@@ -1,4 +1,4 @@
-# Claire Photography — GitHub Pages + Supabase-ready V2
+# 曦曦说神图有了 — GitHub Pages + Supabase-ready V3
 
 A responsive, image-placeholder-first photography site. **Photos, albums, wardrobe, prices and text stay in GitHub. Only shooting events, codes, feedback and confirmation state are stored in Supabase.** No client registration.
 
@@ -11,6 +11,11 @@ Upload the **contents** of this folder to the root of a public GitHub repository
 ## 2. Edit photos and text without a database
 
 - `data/albums.json`: portfolio albums; `cover` and `images` are paths such as `assets/cosplay-01/cover.webp`.
+- Map spots: give an album a `spot` to put it on both maps (hand-drawn + real). Albums without `spot` show under 室内场景.
+  ```json
+  "spot": {"name": "Cornwall Park", "tag": "樱花", "address": "Cornwall Park, Greenlane West, Epsom, Auckland 1051", "lat": -36.8935, "lng": 174.7878}
+  ```
+  `address` is what Google Maps / Apple Maps open; `lat`/`lng` place the pin (right-click the spot in Google Maps to copy them).
 - `data/items.json`: wardrobe and props; `image` is a relative path such as `assets/dress.webp`.
 - `data/site.json`: basic content, prices, default scheduling information. Some initial text is also in `index.html` and should be updated there.
 - `assets/`: put your compressed, client-approved web images here. Empty strings display intentional placeholders.
@@ -56,7 +61,9 @@ Upload the **contents** of this folder to the root of a public GitHub repository
 
 ## 5. Files
 
-- `index.html`, `style.css`, `app.js`, `config.js`: frontend.
+- `index.html`, `style.css` (base) + `theme.css` (visual design), `app.js`, `config.js`: frontend.
+- `intro.js` (home opening animation), `motion.js` (scroll animations): GSAP 3.12.5 + ScrollTrigger from cdnjs; skipped when the visitor prefers reduced motion.
+- When you change CSS/JS, bump the `?v=` number on its `<link>`/`<script>` in `index.html` so browsers fetch the new file.
 - `data/*.json`: GitHub-managed public content.
 - `supabase/schema.sql`: SQL tables and Row Level Security.
 - `supabase/functions/shoot-access/index.ts`: guest code access and authenticated admin event writes.

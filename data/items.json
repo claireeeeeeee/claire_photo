@@ -1,5 +1,8 @@
 [
-  {"id":"dress-01","name":"服装占位 01","category":"服装","image":"","size":"待填写","description":"在这里填写尺码、颜色、借用条件。","available":true},
-  {"id":"prop-01","name":"道具占位 01","category":"道具","image":"","size":"待填写","description":"在这里填写道具详情。","available":true},
-  {"id":"backdrop-01","name":"背景占位 01","category":"背景","image":"","size":"待填写","description":"在这里填写背景与布景详情。","available":true}
+  {"id":"jk-01","name":"JK 制服","category":"服装","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
+  {"id":"lolita-01","name":"Lolita 裙","category":"服装","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
+  {"id":"hanfu-01","name":"汉服","category":"服装","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
+  {"id":"cat-ears","name":"猫耳发箍","category":"道具","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
+  {"id":"umbrella","name":"油纸伞","category":"道具","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true},
+  {"id":"bouquet","name":"花束","category":"道具","size":"","description":"","image":"","imageSample":false,"look":"","lookSample":true,"available":true}
 ]
