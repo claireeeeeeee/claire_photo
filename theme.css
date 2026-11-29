@@ -228,7 +228,11 @@ footer .brand .who,footer .brand .bubble{font-size:16px}
 .home-map .map-real{height:min(56vh,480px)}
 .home-pkgs{display:grid;gap:12px}
 .hp-row{display:grid;grid-template-columns:150px 70px 1fr auto;align-items:center;gap:16px;background:var(--paper);border:var(--stroke) solid var(--ink);padding:16px 22px;transition:background .15s}
-.hp-row:hover{background:#FFF0F5}
+.hp-row{position:relative}
+.hp-row .hover-af{inset:8px;visibility:hidden}
+.hp-row .hover-af .af{width:18px;height:18px}
+.hp-row h3{transition:color .15s}
+.hp-row:hover h3{color:var(--blush)}
 .hp-row h3{font:normal 24px/1.1 var(--display);margin:0}
 .hp-ppl{color:var(--muted);font-size:14px;font-weight:600}
 .hp-prices{display:flex;flex-wrap:wrap;gap:8px}
@@ -242,7 +246,11 @@ p.lead{font:20px/1.3 var(--display);color:var(--blush)}
 .hi{display:block}
 .hi .placeholder,.hi .photo{aspect-ratio:3/4;height:auto;border:var(--stroke) solid var(--ink)}
 .hi span{display:block;margin-top:8px;font-weight:700;font-size:14px}
-.hi:hover .placeholder,.hi:hover .photo{border-color:var(--blush)}
+.hi .photo,.hi .placeholder{position:relative}
+.hi .hover-af{inset:10px;visibility:hidden}
+.hi .hover-af .af{width:20px;height:20px}
+.hi span{transition:color .15s}
+.hi:hover span{color:var(--blush)}
 @media(max-width:950px){.home-items{grid-template-columns:repeat(3,minmax(0,1fr))}.hp-row{grid-template-columns:1fr auto;row-gap:8px}.hp-row h3{grid-column:1}.hp-ppl{grid-column:2;justify-self:end}.hp-prices{grid-column:1}.hp-from{grid-column:2;justify-self:end}}
 @media(max-width:650px){.home-map .map-real{height:380px}.hp-row{padding:14px 16px}.hp-from{font-size:30px}}
 /* 地址 + 导航 */
@@ -500,3 +508,20 @@ body.modal-open{overflow:hidden}
 .ph-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 3.6s ease-out}
 .ph-slides img.on{opacity:1;transform:scale(1)}
 @media (prefers-reduced-motion: reduce){.ph-slides img{transition:none;transform:none}}
+
+/* 首页取景框：第一屏完整看到轮播照片 —— 宽度跟着屏幕可视高度走（4:5），顶部给导航和叠起来的照片边留位置 */
+.vf-frame{max-height:none;width:min(100%,640px * .8,max(300px,(100vh - 168px) * .8))}
+@supports (height:100svh){.vf-frame{width:min(100%,640px * .8,max(300px,(100svh - 168px) * .8))}}
+@media(max-width:950px){
+  .vf-frame{width:min(100%,max(280px,(100vh - 140px) * .8))}
+  @supports (height:100svh){.vf-frame{width:min(100%,max(280px,(100svh - 140px) * .8))}}
+}
+
+/* 平板 / 手机：气泡贴着照片左下角，但不越过这一栏的左边（这一栏左右会裁切） */
+@media(max-width:950px){
+  .bubble.pop{left:max(6px,calc((100% - min(100%,max(280px,(100vh - 140px) * .8))) / 2 - 6px))}
+  @supports (height:100svh){.bubble.pop{left:max(6px,calc((100% - min(100%,max(280px,(100svh - 140px) * .8))) / 2 - 6px))}}
+}
+/* 首页服装道具：方形框，商品图铺满不留白 */
+.hi .placeholder,.hi .photo{aspect-ratio:1/1;overflow:hidden}
+.hi .photo img{display:block;width:100%;height:100%;object-fit:cover}

@@ -93,6 +93,26 @@
       cell.addEventListener('mouseenter', enter);
       cell.addEventListener('mouseleave', leave);
     });
+    // 首页套餐行、服装道具：和「拍什么」一样，鼠标移上去对焦框弹出（它们是数据加载后才生成的，所以在外层监听）
+    [['homePackages', '.hp-row', null], ['homeItems', '.hi', '.photo,.placeholder']].forEach(function (cfg) {
+      var box = document.getElementById(cfg[0]);
+      if (!box) return;
+      box.addEventListener('mouseover', function (e) {
+        var row = e.target.closest(cfg[1]);
+        if (!row || row.contains(e.relatedTarget)) return;
+        var host = cfg[2] ? row.querySelector(cfg[2]) : row;
+        if (!host) return;
+        if (!host.querySelector('.hover-af')) host.insertAdjacentHTML('beforeend', corners);
+        gsap.fromTo(host.querySelector('.hover-af'), { scale: 1.12, autoAlpha: 0 },
+          { scale: 1, autoAlpha: 1, duration: 0.3, ease: 'back.out(2.5)', overwrite: true });
+      });
+      box.addEventListener('mouseout', function (e) {
+        var row = e.target.closest(cfg[1]);
+        if (!row || row.contains(e.relatedTarget)) return;
+        var af = row.querySelector('.hover-af');
+        if (af) gsap.to(af, { autoAlpha: 0, duration: 0.2, overwrite: true });
+      });
+    });
   });
 
 
