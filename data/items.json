@@ -35,8 +35,8 @@
     "id": "led-cyber-glasses",
     "name": "赛博发光眼镜",
     "name_en": "LED cyber glasses",
-    "subcategory": "配饰",
-    "subcategory_en": "Accessories",
+    "subcategory": "其他配饰",
+    "subcategory_en": "Other accessories",
     "type": "发光眼镜",
     "type_en": "LED glasses",
     "color": "七彩渐变",
@@ -45,7 +45,7 @@
     "size_en": "",
     "description": "七彩灯光慢慢变色，赛博朋克夜景必备",
     "description_en": "Rainbow lights that slowly shift — perfect for cyberpunk night shots",
-    "category": "服装",
+    "category": "饰品",
     "suitable_for": [
       "Cos",
       "漫展"
@@ -165,7 +165,7 @@
     "size_en": "",
     "description": "仿真花头环，森系仙女感",
     "description_en": "Faux-flower crown for a forest-fairy look",
-    "category": "服装",
+    "category": "饰品",
     "suitable_for": [
       "日常写真",
       "JK / Lolita / 汉服",
@@ -280,8 +280,8 @@
     "id": "punk-leather-gloves",
     "name": "朋克皮手套",
     "name_en": "Punk leather gloves",
-    "subcategory": "配饰",
-    "subcategory_en": "Accessories",
+    "subcategory": "其他配饰",
+    "subcategory_en": "Other accessories",
     "type": "半指手套 + 铆钉手环",
     "type_en": "Fingerless gloves + studded cuff",
     "color": "黑色",
@@ -290,7 +290,7 @@
     "size_en": "",
     "description": "半指皮手套配铆钉手环，酷飒辣妹风",
     "description_en": "Fingerless leather gloves with a studded cuff — bold and edgy",
-    "category": "服装",
+    "category": "饰品",
     "suitable_for": [
       "Cos",
       "漫展"
@@ -320,7 +320,7 @@
     "size_en": "3 m",
     "description": "3 米长的花朵钉珠头纱，新娘感写真",
     "description_en": "A 3-metre beaded floral veil for bridal-style portraits",
-    "category": "服装",
+    "category": "饰品",
     "suitable_for": [
       "日常写真",
       "情侣闺蜜",
@@ -352,7 +352,7 @@
     "size_en": "",
     "description": "彩色小花发夹，甜美可爱",
     "description_en": "Colourful little flower clips — sweet and cute",
-    "category": "服装",
+    "category": "饰品",
     "suitable_for": [
       "日常写真",
       "JK / Lolita / 汉服",
@@ -373,8 +373,8 @@
     "id": "blindfold-ribbons",
     "name": "蒙眼丝带",
     "name_en": "Blindfold ribbons",
-    "subcategory": "配饰",
-    "subcategory_en": "Accessories",
+    "subcategory": "其他配饰",
+    "subcategory_en": "Other accessories",
     "type": "蒙眼丝带",
     "type_en": "Blindfold ribbon",
     "color": "黑蕾丝 / 黑缎面 / 白蕾丝 / 红缎面",
@@ -383,7 +383,7 @@
     "size_en": "",
     "description": "遮住眼睛的氛围感丝带，四种可选",
     "description_en": "Moody eye ribbons in four styles",
-    "category": "服装",
+    "category": "饰品",
     "suitable_for": [
       "Cos",
       "日常写真"
@@ -413,7 +413,7 @@
     "size_en": "",
     "description": "毛茸茸的仿真狼耳，兽耳 Cos 用",
     "description_en": "Fluffy faux wolf ears for animal-ear cosplay",
-    "category": "服装",
+    "category": "饰品",
     "suitable_for": [
       "Cos",
       "漫展"
@@ -443,7 +443,7 @@
     "size_en": "",
     "description": "白色蕾丝头纱配手袖，鬼新娘或哥特风",
     "description_en": "White lace veil with gloves — ghost-bride or gothic style",
-    "category": "服装",
+    "category": "饰品",
     "suitable_for": [
       "Cos",
       "漫展"
@@ -457,6 +457,37 @@
     "lookSample": false,
     "shots": [],
     "platform": "拼多多",
+    "available": true
+  },
+  {
+    "id": "white-corset-tutu-set",
+    "name": "白色鱼骨胸衣蓬蓬裙",
+    "name_en": "White corset & tutu skirt",
+    "subcategory": "日常服装",
+    "subcategory_en": "Everyday wear",
+    "type": "鱼骨胸衣 + 蓬蓬裙",
+    "type_en": "Boned corset + tutu skirt",
+    "color": "白色",
+    "color_en": "White",
+    "size": "M · 胸衣：胸围 100cm、腰围 80cm 以内 · 蓬蓬裙：裙长 32cm，弹力腰围 54–100cm",
+    "size_en": "M · Corset: bust up to 100cm, waist up to 80cm · Tutu: 32cm long, stretch waist 54–100cm",
+    "description": "白色芭蕾风，甜美写真和生日照都合适",
+    "description_en": "White ballet look — sweet portraits and birthday shoots",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "生日",
+      "情侣闺蜜"
+    ],
+    "image": "assets/wardrobe/white-corset-tutu-set/product-1.webp",
+    "images": [
+      "assets/wardrobe/white-corset-tutu-set/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "淘宝",
     "available": true
   }
 ]

@@ -15,7 +15,7 @@
     '全部': 'All', '无': 'None', '其他': 'Other', '待商量': 'To be discussed', '还没想好': 'Not sure yet',
     '已复制': 'Copied', '复制地址': 'Copy address', '用哪个地图打开': 'Open in which map?', 'Apple 地图': 'Apple Maps', 'Google 地图': 'Google Maps',
     '中文': '中文', '切换到中文': '切换到中文',
-    '假发': 'Wigs', '头饰': 'Headwear', '配饰': 'Accessories', '鞋袜': 'Shoes & socks', '手持道具': 'Hand props', '布景': 'Set dressing',
+    '假发': 'Wigs', '头饰': 'Headwear', '配饰': 'Accessories', '其他配饰': 'Other accessories', '鞋袜': 'Shoes & socks', '手持道具': 'Hand props', '布景': 'Set dressing',
     '服装道具整理 prompt': 'Wardrobe sorting prompt', '复制 prompt': 'Copy prompt', '已复制 prompt': 'Prompt copied',
     '把截图连同这段话发给 AI，它会返回 JSON；JSON 和能用的商品图一起发给我，我放进网页。': 'Send your screenshots to an AI with this text. It returns JSON — send me the JSON and the usable product photos to add to the site.',
     '下一张': 'Next photo', '清除': 'Clear', '按适合拍筛选': 'Filter by shoot type', '按标签筛选': 'Filter by tag', '沈星回': 'Xavier', '萌宠': 'Pets', '双人': 'Duo', '标签': 'Tags', '恋与深空': 'Love and Deepspace', '祁煜': 'Rafayel', '使徒安': 'Ann (Disciple)', '第五人格': 'Identity V', '角色': 'Character', '日常': 'Everyday', '咖啡馆': 'Café', '女友视角': 'Girlfriend POV', '日常感 Cos': 'Everyday-vibe cosplay', '民宿': 'Guesthouse', '委托陪拍': 'Commissioned shoot', '没有符合的道具': 'Nothing matches these filters', '样片': 'Sample shots', '情侣闺蜜': 'Couples & besties', '全部服装': 'All outfits', '全部道具': 'All props', '裙装': 'Skirts', '头纱': 'Veils',
@@ -44,8 +44,8 @@
     '已加入参考相册': 'Added as a reference album', '示例': 'Sample',
 
     // 服装道具
-    '实物': 'Item', '效果': 'Styled', '汉服': 'Hanfu', 'JK 制服': 'JK uniform', 'Lolita 裙': 'Lolita dress', '油纸伞': 'Paper umbrella',
-    '猫耳发箍': 'Cat-ear headband', '花束': 'Bouquet', '道具': 'Props', '服装': 'Outfits', '＋ 加入拍摄意向': '+ Add to my shoot', '✓ 已加入意向': '✓ Added',
+    '实物': 'Item', '效果': 'Styled', '汉服': 'Hanfu', '日常服装': 'Everyday wear', '整理中': 'Coming soon', 'JK 制服': 'JK uniform', 'Lolita 裙': 'Lolita dress', '油纸伞': 'Paper umbrella',
+    '猫耳发箍': 'Cat-ear headband', '花束': 'Bouquet', '道具': 'Props', '服装': 'Outfits', '饰品': 'Accessories', '全部饰品': 'All accessories', '＋ 加入拍摄意向': '+ Add to my shoot', '✓ 已加入意向': '✓ Added',
     '暂未选择': 'None selected yet',
 
     // 约拍单
