@@ -473,7 +473,7 @@ body.modal-open{overflow:hidden}
 .vf-count{position:absolute;right:28px;bottom:24px;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none}
 @media(max-width:950px){.hero .viewfinder{overflow-x:clip}}
 .vf-slides.deck{overflow:visible}
-.vf-slides.deck img{opacity:1;transition:none;box-shadow:0 0 0 2px var(--ink);transform-origin:50% 0;will-change:transform}
+.vf-slides.deck img{opacity:1;transition:none;transform-origin:50% 0;will-change:transform}
 .hero-text .tags{min-height:31px}
 /* 首页标签：#话题 的样子 */
 #home .hero-text .tags,.album-tags{gap:4px 14px}
@@ -493,3 +493,4 @@ body.modal-open{overflow:hidden}
 .ap-btn:active{translate:2px calc(-50% + 2px);box-shadow:none}
 .ap-count{position:absolute;right:12px;bottom:10px;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none}
 #portfolioGrid .tile{cursor:default}
+.vf-slides img{box-sizing:border-box;border:var(--stroke) solid var(--ink)}
