@@ -481,3 +481,15 @@ body.modal-open{overflow:hidden}
 .album-tags li{font-size:14px}
 #home .hero-text .tags li::before,.album-tags li::before{content:"#";color:var(--blush);margin-right:1px}
 #home .hero-text .tags li.hero-char,.album-tags li.hero-char{color:var(--blush)}
+
+/* 作品集相册卡片：左右翻页 */
+.album-pager{position:relative;aspect-ratio:4/5;border:var(--stroke) solid var(--ink);overflow:hidden}
+.ap-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ap-track::-webkit-scrollbar{display:none}
+.ap-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.ap-btn{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:24px;line-height:1;font-weight:700;display:grid;place-items:center;padding:0 0 3px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.ap-btn[hidden]{display:none}
+.ap-btn.prev{left:10px}.ap-btn.next{right:10px}
+.ap-btn:active{translate:2px calc(-50% + 2px);box-shadow:none}
+.ap-count{position:absolute;right:12px;bottom:10px;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none}
+#portfolioGrid .tile{cursor:default}

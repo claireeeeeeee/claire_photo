@@ -14,7 +14,16 @@ if(!all.length){box.innerHTML='';return}
 box.innerHTML=`<span class="tag-filter-label">标签</span>${all.map(t=>`<button type="button" class="tag-chip${albumTags.has(t)?' on':''}" data-atag="${safe(t)}" aria-pressed="${albumTags.has(t)}">${safe(t)}</button>`).join('')}${albumTags.size?'<button type="button" class="textbtn tag-clear" data-atag-clear>清除</button>':''}`;
 box.querySelectorAll('[data-atag]').forEach(b=>b.onclick=()=>{const t=b.dataset.atag;albumTags.has(t)?albumTags.delete(t):albumTags.add(t);renderAlbumTags();renderAlbums()});
 const c=box.querySelector('[data-atag-clear]');if(c)c.onclick=()=>{albumTags.clear();renderAlbumTags();renderAlbums()};syncToggle('albumTags',albumTags.size)}
-function renderAlbums(category='全部'){let list=albums.filter(a=>a.published!==false&&!a.spot&&(category==='全部'||a.category===category)&&(!albumTags.size||aTags(a).some(t=>albumTags.has(t))));$('#portfolioGrid').innerHTML=list.map(a=>`<article class="tile" data-album="${safe(a.id)}">${makePhoto(a.cover,a.category||'PORTFOLIO')}<h3>${safe(a.title)}</h3><p>${safe(a.category)} · ${a.images?.length||0} 张</p>${aTags(a).length?`<ul class="tags album-tags">${tagLis(a)}</ul>`:''}</article>`).join('')||'<p>暂时还没有公开相册。</p>';$$('[data-album]').forEach(e=>e.onclick=()=>window.showAlbum(e.dataset.album))}
+const albumPagerHTML=a=>{const l=[a.cover,...(a.images||[])].filter((p,i,arr)=>p&&arr.indexOf(p)===i);if(!l.length)return makePhoto('',a.category||'PORTFOLIO');
+const many=l.length>1;return `<div class="album-pager"><div class="ap-track">${l.map((p,i)=>`<img src="${safe(p)}" alt="${safe(a.title)}"${i?' loading="lazy"':''}>`).join('')}</div>${many?`<button type="button" class="ap-btn prev" data-ap="-1" aria-label="上一张" hidden>‹</button><button type="button" class="ap-btn next" data-ap="1" aria-label="下一张">›</button><span class="ap-count">1/${l.length}</span>`:''}</div>`};
+// 相册卡片翻页：箭头翻、手机左右滑；点箭头不打开相册
+function albumPagers(){$$('#portfolioGrid .album-pager').forEach(pg=>{const tr=pg.querySelector('.ap-track'),n=tr.children.length;if(n<2)return;
+const prev=pg.querySelector('.prev'),next=pg.querySelector('.next'),cnt=pg.querySelector('.ap-count');
+const cur=()=>tr.clientWidth?Math.round(tr.scrollLeft/tr.clientWidth):0;const sync=()=>{const i=cur();cnt.textContent=`${i+1}/${n}`;prev.hidden=i<=0;next.hidden=i>=n-1};
+tr.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+pg.querySelectorAll('[data-ap]').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=Math.max(0,Math.min(n-1,cur()+Number(b.dataset.ap)));tr.scrollTo({left:i*tr.clientWidth,behavior:calmMotion()?'auto':'smooth'})});sync()})}
+const calmMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderAlbums(category='全部'){let list=albums.filter(a=>a.published!==false&&!a.spot&&(category==='全部'||a.category===category)&&(!albumTags.size||aTags(a).some(t=>albumTags.has(t))));$('#portfolioGrid').innerHTML=list.map(a=>`<article class="tile" data-album="${safe(a.id)}">${albumPagerHTML(a)}<h3>${safe(a.title)}</h3><p>${safe(a.category)} · ${a.images?.length||0} 张</p>${aTags(a).length?`<ul class="tags album-tags">${tagLis(a)}</ul>`:''}</article>`).join('')||'<p>暂时还没有公开相册。</p>';albumPagers()}
 function showAlbum(id){let a=albums.find(x=>x.id===id);if(!a)return;$('#albumDetail').classList.remove('hidden');$('#albumDetail').innerHTML=`<button class="btn outline" id="closeAlbum">收起</button><h2>${safe(a.title)}</h2>${aTags(a).length?`<ul class="tags album-tags">${tagLis(a)}</ul>`:''}${a.description?`<p>${safe(a.description)}</p>`:''}<div class="three">${(a.images?.length?a.images:['','','']).map((p,i)=>makePhoto(p,'PHOTO '+(i+1))).join('')}</div><button class="btn outline" id="referenceAlbum">把这个相册加入拍摄咨询</button>`;$('#closeAlbum').onclick=()=>$('#albumDetail').classList.add('hidden');$('#referenceAlbum').onclick=()=>{sessionStorage.setItem('claireAlbum',a.title);location.hash='#booking';toast('已加入参考相册')}}
 function openItem(id){const a=items.find(x=>x.id===id);if(!a)return;closeItem(true);
 const pics=(a.images&&a.images.length?a.images:[a.image]).filter(Boolean),shots=(a.shots||[]).filter(Boolean);
@@ -53,7 +62,7 @@ if(!open){if(b.dataset.toggle==='wardrobeTags'&&curTags.size){curTags.clear();re
 else if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.from(box.children,{y:-8,autoAlpha:0,duration:.28,stagger:.03,ease:'power2.out',clearProps:'transform,opacity,visibility'})})}
 // 首页取景框：作品集样片叠成一摞，最前面那张甩走、后面的一张张往前补上
 function heroCarousel(){const f=$('#home .vf-frame');if(!f||f.dataset.slides)return;
-const pools=albums.filter(a=>a.published!==false&&!a.spot&&(a.images||[]).length).map(a=>a.images.map(p=>[p,a.title,a]));const list=[];
+const pools=albums.filter(a=>a.published!==false&&!a.spot&&(a.images||[]).length).map(a=>a.images.map(p=>[p,a.title,(a.photo_character||{})[p]?{...a,character:a.photo_character[p]}:a]));const list=[];
 for(let i=0;list.length<8&&pools.some(p=>p[i]);i++)pools.forEach(p=>{if(p[i]&&list.length<8)list.push(p[i])});if(!list.length)return;
 f.dataset.slides='1';const ph=f.querySelector('.placeholder');const box=document.createElement('div');box.className='vf-slides';
 box.innerHTML=list.map(([p,t],i)=>`<img src="${safe(p)}" alt="${safe(t)}"${i>2?' loading="lazy"':''}${i?'':' class="on"'}>`).join('');
