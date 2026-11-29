@@ -88,7 +88,7 @@
     '两位摄影师。多角度同时拍，或一人拍照一人拍视频，适合剧情向 Cos、CP 正片、主题企划。':
       'Two photographers. Multiple angles at once, or one on photos and one on video — great for story-driven cosplay, CP shoots and themed projects.',
     '拍摄方向': 'Shoot direction', '可提前发参考图，讨论动作、场景、构图和氛围': 'Send reference pictures ahead to plan poses, scenes, composition and mood',
-    '底片和后期': 'Photos & editing', '有效底片全送': 'All usable photos included', '支持基础调色，可沟通喜欢的色调': 'Basic colour grading — tell us the tones you like',
+    '底片和后期': 'Photos & editing', '有效底片全送': 'All usable photos included', '底片全送': 'All photos included', '日常写真送两张后期，手机后期': 'Everyday portraits include 2 edited photos (edited on phone)', '支持基础调色，可沟通喜欢的色调': 'Basic colour grading — tell us the tones you like',
     'Cos 支持自行修图，也可以沟通后期需求': 'For cosplay you can retouch yourself, or ask us about editing',
     '日常写真可包含精修，具体数量预约时确认': 'Everyday portraits can include retouched photos — the number is confirmed when booking',
     '拍摄范围': 'Coverage area', '主要接 Auckland CBD / 中区及公共交通方便到达的区域，较远地区可提前沟通交通费用。':

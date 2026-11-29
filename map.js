@@ -230,16 +230,14 @@
       '<path d="M0 560 H800 V306 L753 300 L690 290 L626 284 L600 290 L575 292 L540 280 L480 292 L452 300 L448 330 L432 336 L420 302 L390 290 L340 272 L298 262 L273 270 L240 258 L212 254 L180 250 L140 252 L100 262 L40 275 L0 280 Z" fill="#FFFDF8" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' +
       // 朗伊托托岛
       '<path d="M690 96 L703 62 L733 36 L770 24 L800 28 V122 L760 118 L720 112 Z" fill="#E8F5EA" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' +
-      '<path d="M712 100 Q740 60 753 50 Q768 60 795 100" fill="#CFEBD5" stroke="' + INK + '" stroke-width="2"/>' +
-      '<ellipse cx="753" cy="52" rx="7" ry="3" fill="#fff" stroke="' + INK + '" stroke-width="1.6"/>' +
       // 沙滩
       '<g fill="#FFEFB8" stroke="none"><path d="M600 290 L626 284 L690 290 L688 297 L626 291 L602 297 Z"/><path d="M336 40 L345 70 L360 84 L352 88 L338 72 L330 42 Z"/><path d="M700 292 L753 300 L752 307 L700 299 Z"/></g>' +
       // 普普克湖
       '<ellipse cx="300" cy="38" rx="20" ry="13" fill="#D6E4FF" stroke="' + INK + '" stroke-width="2"/>' +
       // 公园
       '<g stroke="' + INK + '" stroke-width="1.8"><ellipse cx="366" cy="340" rx="40" ry="26" fill="#E3F5E6"/><ellipse cx="322" cy="302" rx="16" ry="11" fill="#E3F5E6"/>' +
-        '<ellipse cx="402" cy="472" rx="58" ry="36" fill="#E3F5E6"/><ellipse cx="301" cy="402" rx="34" ry="24" fill="#E3F5E6"/></g>' +
-      '<g fill="url(#ptone)"><ellipse cx="366" cy="340" rx="40" ry="26"/><ellipse cx="402" cy="472" rx="58" ry="36"/><ellipse cx="301" cy="402" rx="34" ry="24"/></g>' +
+        '<ellipse cx="402" cy="472" rx="58" ry="36" fill="#E3F5E6"/></g>' +
+      '<g fill="url(#ptone)"><ellipse cx="366" cy="340" rx="40" ry="26"/><ellipse cx="402" cy="472" rx="58" ry="36"/></g>' +
       // 高速公路
       '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M196 0 L203 150 L207 205 M216 248 L252 292 L272 322 L345 372 L420 410 L500 470 L545 560 M272 322 L180 360 L0 425" stroke="' + INK + '" stroke-width="8"/>' +
@@ -253,9 +251,6 @@
       // 博物馆（Domain）
       '<g stroke="' + INK + '" stroke-width="1.8" fill="#fff"><path d="M354 330 L366 322 L378 330 Z"/><rect x="355" y="330" width="22" height="12"/>' +
         '<path d="M359 331 V341 M364 331 V341 M369 331 V341 M374 331 V341" stroke-width="1.2"/></g>' +
-      // 伊甸山
-      '<path d="M268 412 L290 386 L312 386 L334 412" fill="#CFEBD5" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/>' +
-      '<ellipse cx="301" cy="388" rx="10" ry="3.5" fill="#fff" stroke="' + INK + '" stroke-width="1.6"/>' +
       // 一树山
       '<path d="M362 492 Q391 452 420 492" fill="#CFEBD5" stroke="' + INK + '" stroke-width="2.2"/>' +
       '<path d="M389 472 L391 452 L393 472 Z" fill="#fff" stroke="' + INK + '" stroke-width="1.6"/>' +
