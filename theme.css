@@ -525,3 +525,4 @@ body.modal-open{overflow:hidden}
 /* 首页服装道具：方形框，商品图铺满不留白 */
 .hi .placeholder,.hi .photo{aspect-ratio:1/1;overflow:hidden}
 .hi .photo img{display:block;width:100%;height:100%;object-fit:cover}
+.char.no-ava{grid-template-columns:minmax(0,1fr)}
