@@ -190,7 +190,7 @@ footer .brand .who,footer .brand .bubble{font-size:16px}
 .map-switch button+button{border-left:2px solid var(--ink)}
 .map-switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .map-switch button:focus-visible{outline:3px solid var(--blush);outline-offset:-3px}
-.mapbox{position:relative;border:var(--stroke) solid var(--ink);background:var(--paper)}
+.mapbox{position:relative;isolation:isolate;border:var(--stroke) solid var(--ink);background:var(--paper)}
 .map-real{height:min(62vh,560px)}
 .map-real .leaflet-tile-pane{filter:grayscale(1) sepia(.35) hue-rotate(290deg) saturate(1.6) brightness(1.08) contrast(.9)}
 .map-drawn{position:relative;aspect-ratio:800/560}
@@ -451,3 +451,17 @@ body.modal-open{overflow:hidden}
 .tag-chip.on::before{content:"✓ "}
 .tag-clear{font-size:13px;text-decoration:underline}
 .empty-note{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.album-meta{margin:6px 0 0;font-size:15px}
+.album-meta span{font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}
+.album-tags{margin:8px 0 12px}
+.tile .album-tags{margin:6px 0 0}
+
+/* 标签筛选：默认收起，点按钮展开 */
+.filter-toggle-wrap{margin:0 0 28px}
+.filter-toggle{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;padding:6px 14px 6px 11px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.filter-toggle svg{width:16px;height:16px}
+.filter-toggle.on{background:var(--ink);color:#fff}
+.ft-count{min-width:18px;height:18px;border-radius:999px;background:var(--blush);color:#fff;font-size:11px;display:inline-grid;place-items:center;padding:0 5px}
+.filter-toggle-wrap .tag-filter{margin:12px 0 0}
+.tag-filter.collapsed{display:none}
+.ft-count[hidden]{display:none}
