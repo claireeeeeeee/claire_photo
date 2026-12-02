@@ -4,13 +4,19 @@
   "deposit": 10,
   "photographers": [
     {
+      "id": "xixi",
       "name": "陆汐曦",
+      "mark": "曦曦",
+      "color": "#FF6F9C",
       "tags": "00年 · INFJ · 奥大PhD在读",
       "avatar": "",
       "gear": "Fujifilm X-T30 · 15–45mm / 50–230mm · iPhone 13 Pro"
     },
     {
+      "id": "xilanhua",
       "name": "西兰花",
+      "mark": "西兰花",
+      "color": "#8B6FE0",
       "tags": "照片 · 视频",
       "avatar": "",
       "gear": "Panasonic G100 · 小米15 Pro 徕卡影像 · iPhone 15"

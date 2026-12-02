@@ -73,3 +73,11 @@ Upload the **contents** of this folder to the root of a public GitHub repository
 - Done with the Claude Code skill `xixi-wardrobe-import` (`~/.claude/skills/xixi-wardrobe-import`): reads item names from shopping-app order screenshots (PNG), pairs them with product photos (JPG) by content, compresses photos to `assets/wardrobe/<id>/product-N.webp`, writes `data/items.json`, then moves the used originals to the Trash.
 - Item fields: `id, name(_en), category (服装/道具), subcategory(_en) (second-level filter), type(_en), color(_en), size(_en), description(_en), suitable_for[], image, images[], look, shots[], platform, available`.
 - `shots[]` is reserved for photos later taken with the item (first one shows in the 效果 slot; all show in the detail view).
+
+## Portfolio watermark
+
+Published portfolio photos carry their photographer's watermark: a faint tiled name (the bottom-right "<name> 摄" signature is switched off: `SIGN = False` in tools/watermark.py). Photographers are defined in `data/site.json` → `photographers` (`id`, `mark` = watermark/label text, `color`). Each album sets `"by": "<id>"`; a single photo can override it with `"photo_by": {"<asset path>": "<id>"}`. The same fields drive the photographer chips and the 作品集 photographer filter. Unwatermarked originals live in `originals/portfolio/<album>/<NN>.<ext>` (gitignored, never pushed) and are the source of truth.
+
+- Rebuild all: `python3 tools/watermark.py`
+- Rebuild one album: `python3 tools/watermark.py --only cafe-01`
+- Add new photos: `python3 tools/watermark.py --import <folder> --album <album-id>` (numbers continue from the album's last NN), then list the new `assets/portfolio/<album>/<NN>.webp` paths in `data/albums.json`.
