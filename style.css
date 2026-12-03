@@ -24,3 +24,8 @@ h3 .by-title{margin-left:8px;vertical-align:middle;font-size:12px;padding:3px 8p
 @keyframes panWide{0%,8%{object-position:0% 50%}92%,100%{object-position:100% 50%}}
 .ap-track img.pan-wide{animation:panWide 9s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.ap-track img.pan-wide{animation:none}}
+
+/* 工作台：收藏到首页轮播 */
+.ap-fav{position:absolute;right:10px;top:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.ap-fav.on{background:#FFC93C;border-color:var(--ink);color:var(--ink)}
+.ap-fav:disabled{opacity:.5}
