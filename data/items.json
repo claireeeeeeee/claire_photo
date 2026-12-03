@@ -619,5 +619,39 @@
     "shots": [],
     "platform": "",
     "available": true
+  },
+  {
+    "id": "pink-pinafore-white-shirt-dress",
+    "name": "粉色背心裙白衬衫假两件连衣裙",
+    "name_en": "Pink pinafore dress with white shirt",
+    "subcategory": "日常服装",
+    "subcategory_en": "Everyday wear",
+    "type": "假两件连衣裙",
+    "type_en": "Faux two-piece dress",
+    "color": "粉色 + 白色",
+    "color_en": "Pink and white",
+    "size": "L · 胸围 93cm、腰围 77cm、肩宽 37cm、袖长 62cm、裙长 110cm",
+    "size_en": "L · Bust 93cm, waist 77cm, shoulder 37cm, sleeve 62cm, length 110cm",
+    "description": "温柔粉色配飘带领，甜美文艺风",
+    "description_en": "Soft pink with a tie collar, sweet and gentle",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "生日",
+      "情侣闺蜜"
+    ],
+    "image": "assets/wardrobe/pink-pinafore-white-shirt-dress/product-1.webp",
+    "images": [
+      "assets/wardrobe/pink-pinafore-white-shirt-dress/product-1.webp",
+      "assets/wardrobe/pink-pinafore-white-shirt-dress/product-2.webp",
+      "assets/wardrobe/pink-pinafore-white-shirt-dress/product-3.webp",
+      "assets/wardrobe/pink-pinafore-white-shirt-dress/product-4.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "淘宝",
+    "available": true
   }
 ]
