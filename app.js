@@ -10,8 +10,8 @@ function filters(root,values,cb){$(root).innerHTML=['全部',...new Set(values)]
 const albumTags=new Set();let curBy='全部';let favs=[];
 // 首页收藏（只有工作台登录后能改）：Supabase hero_favorites，所有人可读
 async function loadFavs(){if(!sb)return[];try{const {data,error}=await sb.from('hero_favorites').select('path').order('sort').order('created_at');return error?[]:(data||[]).map(r=>r.path)}catch{return[]}}
-const canFav=()=>STUDIO&&admin&&!!sb;
-async function toggleFav(path,btn){const on=favs.includes(path);btn.disabled=true;const {error}=on?await sb.from('hero_favorites').delete().eq('path',path):await sb.from('hero_favorites').insert({path,sort:Date.now()%2147483647});btn.disabled=false;if(error)return toast('没保存上：'+error.message);favs=on?favs.filter(p=>p!==path):[...favs,path];btn.classList.toggle('on',!on);btn.setAttribute('aria-pressed',String(!on));btn.textContent=on?'☆':'★';toast(on?'已取消收藏':'已收藏到首页轮播')}
+const canFav=()=>STUDIO&&!!sb;
+async function toggleFav(path,btn){if(!admin){toast('先在工作台登录，才能收藏');location.hash='#studio';return}const on=favs.includes(path);btn.disabled=true;const {error}=on?await sb.from('hero_favorites').delete().eq('path',path):await sb.from('hero_favorites').insert({path,sort:Date.now()%2147483647});btn.disabled=false;if(error)return toast('没保存上：'+error.message);favs=on?favs.filter(p=>p!==path):[...favs,path];btn.classList.toggle('on',!on);btn.setAttribute('aria-pressed',String(!on));btn.textContent=on?'☆':'★';toast(on?'已取消收藏':'已收藏到首页轮播')}
 // 摄影师：site.json photographers(id/mark/color)；相册 by，单张 photo_by 覆盖
 const people=()=>(site.photographers||[]).filter(p=>p.id);const personOf=id=>people().find(p=>p.id===id);
 const byOf=(a,p)=>(a.photo_by||{})[p]||a.by;const albumBys=a=>[...new Set((a.images||[]).map(p=>byOf(a,p)).filter(Boolean))];
