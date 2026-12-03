@@ -653,5 +653,41 @@
     "shots": [],
     "platform": "淘宝",
     "available": true
+  },
+  {
+    "id": "pink-hoodie-black-strap-dress-set",
+    "name": "粉色短款卫衣 + 黑色吊带裙",
+    "name_en": "Pink cropped hoodie + black strap dress",
+    "subcategory": "日常服装",
+    "subcategory_en": "Everyday wear",
+    "type": "短款卫衣 + 吊带不规则裙",
+    "type_en": "Cropped hoodie + asymmetric strap dress",
+    "color": "粉色 + 黑色",
+    "color_en": "Pink and black",
+    "size": "XL · 参考体重 120–140 斤",
+    "size_en": "XL · fits about 60–70 kg",
+    "description": "粉黑撞色甜酷风，街拍感强",
+    "description_en": "Pink-and-black sweet-cool look, great for street shots",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "情侣闺蜜"
+    ],
+    "image": "assets/wardrobe/pink-hoodie-black-strap-dress-set/product-1.webp",
+    "images": [
+      "assets/wardrobe/pink-hoodie-black-strap-dress-set/product-1.webp",
+      "assets/wardrobe/pink-hoodie-black-strap-dress-set/product-2.webp",
+      "assets/wardrobe/pink-hoodie-black-strap-dress-set/product-3.webp",
+      "assets/wardrobe/pink-hoodie-black-strap-dress-set/product-4.webp",
+      "assets/wardrobe/pink-hoodie-black-strap-dress-set/product-5.webp",
+      "assets/wardrobe/pink-hoodie-black-strap-dress-set/product-6.webp",
+      "assets/wardrobe/pink-hoodie-black-strap-dress-set/product-7.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "",
+    "available": true
   }
 ]
