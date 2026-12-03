@@ -562,12 +562,12 @@
     "name_en": "White & blue embroidered Ming-style hanfu",
     "subcategory": "汉服",
     "subcategory_en": "Hanfu",
-    "type": "立领长衫 + 马面裙",
-    "type_en": "Stand-collar robe + horse-face skirt",
+    "type": "立领长衫 + 衬裙 + 马面裙 + 云肩",
+    "type_en": "Stand-collar robe + underskirt + horse-face skirt + cloud collar",
     "color": "白色 / 藏蓝",
     "color_en": "White / navy",
-    "size": "",
-    "size_en": "",
+    "size": "M · 长衫：衣长 107cm、胸围 99cm、通袖长 189cm、裙长 97cm",
+    "size_en": "M · Robe: length 107cm, bust 99cm, sleeve span 189cm, skirt length 97cm",
     "description": "明制立领配马面裙，古风写真",
     "description_en": "Ming-style robe and horse-face skirt for classical portraits",
     "category": "服装",
@@ -578,13 +578,15 @@
     ],
     "image": "assets/wardrobe/white-blue-embroidered-ming-hanfu/product-1.webp",
     "images": [
-      "assets/wardrobe/white-blue-embroidered-ming-hanfu/product-1.webp"
+      "assets/wardrobe/white-blue-embroidered-ming-hanfu/product-1.webp",
+      "assets/wardrobe/white-blue-embroidered-ming-hanfu/product-2.webp",
+      "assets/wardrobe/white-blue-embroidered-ming-hanfu/product-3.webp"
     ],
     "imageSample": false,
     "look": "",
     "lookSample": false,
     "shots": [],
-    "platform": "",
+    "platform": "拼多多",
     "available": true
   },
   {
@@ -688,6 +690,40 @@
     "lookSample": false,
     "shots": [],
     "platform": "",
+    "available": true
+  },
+  {
+    "id": "purple-ming-hanfu-embroidered-jacket",
+    "name": "紫色刺绣披袄明制汉服",
+    "name_en": "Purple embroidered Ming-style hanfu with jacket",
+    "subcategory": "汉服",
+    "subcategory_en": "Hanfu",
+    "type": "刺绣披袄 + 里衣 + 马面裙",
+    "type_en": "Embroidered jacket + inner robe + horse-face skirt",
+    "color": "米白 + 浅紫",
+    "color_en": "Cream and lilac",
+    "size": "M · 披袄：衣长 66cm、胸围 100cm、通袖长 122cm · 里衣：衣长 63cm、胸围 97cm、通袖长 178cm · 马面裙：裙长 99cm、腰围 100cm",
+    "size_en": "M · Jacket: length 66cm, bust 100cm, sleeve span 122cm · Inner robe: length 63cm, bust 97cm, sleeve span 178cm · Skirt: length 99cm, waist 100cm",
+    "description": "加绒披袄配紫色马面裙，秋冬古风",
+    "description_en": "Fleece-lined jacket with a lilac horse-face skirt, for autumn and winter",
+    "category": "服装",
+    "suitable_for": [
+      "JK / Lolita / 汉服",
+      "日常写真",
+      "毕业"
+    ],
+    "image": "assets/wardrobe/purple-ming-hanfu-embroidered-jacket/product-1.webp",
+    "images": [
+      "assets/wardrobe/purple-ming-hanfu-embroidered-jacket/product-1.webp",
+      "assets/wardrobe/purple-ming-hanfu-embroidered-jacket/product-2.webp",
+      "assets/wardrobe/purple-ming-hanfu-embroidered-jacket/product-3.webp",
+      "assets/wardrobe/purple-ming-hanfu-embroidered-jacket/product-4.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "拼多多",
     "available": true
   }
 ]
