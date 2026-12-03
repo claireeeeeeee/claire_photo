@@ -586,5 +586,38 @@
     "shots": [],
     "platform": "",
     "available": true
+  },
+  {
+    "id": "navy-vest-blue-shirt-dress",
+    "name": "藏青背心裙衬衫假两件连衣裙",
+    "name_en": "Navy pinafore dress with blue shirt",
+    "subcategory": "日常服装",
+    "subcategory_en": "Everyday wear",
+    "type": "假两件连衣裙",
+    "type_en": "Faux two-piece dress",
+    "color": "藏青 + 浅蓝",
+    "color_en": "Navy and light blue",
+    "size": "XL · 胸围 100cm、肩宽 38cm、袖长 59cm、裙长 111cm",
+    "size_en": "XL · Bust 100cm, shoulder 38cm, sleeve 59cm, length 111cm",
+    "description": "学院风衬衫背心裙，文艺校园感",
+    "description_en": "Preppy shirt-and-pinafore look, bookish campus vibe",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "毕业",
+      "情侣闺蜜"
+    ],
+    "image": "assets/wardrobe/navy-vest-blue-shirt-dress/product-1.webp",
+    "images": [
+      "assets/wardrobe/navy-vest-blue-shirt-dress/product-1.webp",
+      "assets/wardrobe/navy-vest-blue-shirt-dress/product-2.webp",
+      "assets/wardrobe/navy-vest-blue-shirt-dress/product-3.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "",
+    "available": true
   }
 ]
