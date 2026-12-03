@@ -489,5 +489,98 @@
     "shots": [],
     "platform": "淘宝",
     "available": true
+  },
+  {
+    "id": "black-bow-puff-sleeve-dress",
+    "name": "黑色蝴蝶结泡泡袖连衣裙",
+    "name_en": "Black bow puff-sleeve dress",
+    "subcategory": "日常服装",
+    "subcategory_en": "Everyday wear",
+    "type": "吊带连衣裙",
+    "type_en": "Strappy dress",
+    "color": "黑色",
+    "color_en": "Black",
+    "size": "",
+    "size_en": "",
+    "description": "大蝴蝶结配纱袖，赫本风甜酷",
+    "description_en": "Big bow and sheer puff sleeves — sweet, a little edgy",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "生日",
+      "情侣闺蜜"
+    ],
+    "image": "assets/wardrobe/black-bow-puff-sleeve-dress/product-1.webp",
+    "images": [
+      "assets/wardrobe/black-bow-puff-sleeve-dress/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "",
+    "available": true
+  },
+  {
+    "id": "red-ruffle-asymmetric-dress",
+    "name": "红色荷叶边不规则连衣裙",
+    "name_en": "Red ruffle asymmetric dress",
+    "subcategory": "日常服装",
+    "subcategory_en": "Everyday wear",
+    "type": "吊带连衣裙",
+    "type_en": "Strappy dress",
+    "color": "红色",
+    "color_en": "Red",
+    "size": "",
+    "size_en": "",
+    "description": "红色荷叶边，氛围感和生日照都出片",
+    "description_en": "Red ruffles — great for moody and birthday shoots",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "生日",
+      "情侣闺蜜"
+    ],
+    "image": "assets/wardrobe/red-ruffle-asymmetric-dress/product-1.webp",
+    "images": [
+      "assets/wardrobe/red-ruffle-asymmetric-dress/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "",
+    "available": true
+  },
+  {
+    "id": "white-blue-embroidered-ming-hanfu",
+    "name": "白蓝刺绣明制汉服",
+    "name_en": "White & blue embroidered Ming-style hanfu",
+    "subcategory": "汉服",
+    "subcategory_en": "Hanfu",
+    "type": "立领长衫 + 马面裙",
+    "type_en": "Stand-collar robe + horse-face skirt",
+    "color": "白色 / 藏蓝",
+    "color_en": "White / navy",
+    "size": "",
+    "size_en": "",
+    "description": "明制立领配马面裙，古风写真",
+    "description_en": "Ming-style robe and horse-face skirt for classical portraits",
+    "category": "服装",
+    "suitable_for": [
+      "JK / Lolita / 汉服",
+      "日常写真",
+      "毕业"
+    ],
+    "image": "assets/wardrobe/white-blue-embroidered-ming-hanfu/product-1.webp",
+    "images": [
+      "assets/wardrobe/white-blue-embroidered-ming-hanfu/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "",
+    "available": true
   }
 ]
