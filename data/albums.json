@@ -228,5 +228,41 @@
       "多人",
       "生命力"
     ]
+  },
+  {
+    "id": "cos-commission-01",
+    "title": "Cos委托 · 宜家",
+    "category": "Cos",
+    "character": "恋与深空 · 沈星回",
+    "tags": [
+      "Cos委托",
+      "宜家"
+    ],
+    "description": "",
+    "cover": "assets/portfolio/cos-commission-01/01.webp",
+    "images": [
+      "assets/portfolio/cos-commission-01/01.webp",
+      "assets/portfolio/cos-commission-01/02.webp"
+    ],
+    "published": true,
+    "by": "xixi"
+  },
+  {
+    "id": "cos-sxc-01",
+    "title": "伞修橙",
+    "category": "Cos",
+    "character": "全职高手 · 伞修橙",
+    "tags": [
+      "室外",
+      "宜家"
+    ],
+    "description": "",
+    "cover": "assets/portfolio/cos-sxc-01/01.webp",
+    "images": [
+      "assets/portfolio/cos-sxc-01/01.webp",
+      "assets/portfolio/cos-sxc-01/02.webp"
+    ],
+    "published": true,
+    "by": "xixi"
   }
 ]
