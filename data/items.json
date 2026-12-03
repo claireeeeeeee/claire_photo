@@ -725,5 +725,40 @@
     "shots": [],
     "platform": "拼多多",
     "available": true
+  },
+  {
+    "id": "white-floral-sheer-sleeve-dress",
+    "name": "白色碎花纱袖连衣裙",
+    "name_en": "White floral dress with sheer sleeves",
+    "subcategory": "日常服装",
+    "subcategory_en": "Everyday wear",
+    "type": "连衣裙",
+    "type_en": "Dress",
+    "color": "白色",
+    "color_en": "White",
+    "size": "",
+    "size_en": "",
+    "description": "仙气碎花纱裙，适合户外清新照",
+    "description_en": "Airy floral tulle dress for fresh outdoor shoots",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "毕业",
+      "情侣闺蜜"
+    ],
+    "image": "assets/wardrobe/white-floral-sheer-sleeve-dress/product-1.webp",
+    "images": [
+      "assets/wardrobe/white-floral-sheer-sleeve-dress/product-1.webp",
+      "assets/wardrobe/white-floral-sheer-sleeve-dress/product-2.webp",
+      "assets/wardrobe/white-floral-sheer-sleeve-dress/product-3.webp",
+      "assets/wardrobe/white-floral-sheer-sleeve-dress/product-4.webp",
+      "assets/wardrobe/white-floral-sheer-sleeve-dress/product-5.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "",
+    "available": true
   }
 ]
