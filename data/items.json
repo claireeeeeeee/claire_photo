@@ -531,8 +531,8 @@
     "type_en": "Strappy dress",
     "color": "红色",
     "color_en": "Red",
-    "size": "",
-    "size_en": "",
+    "size": "XL · 胸围 92cm、腰围 78cm、臀围 100cm、裙长 68cm、袖长 22cm",
+    "size_en": "XL · Bust 92cm, waist 78cm, hips 100cm, length 68cm, sleeve 22cm",
     "description": "红色荷叶边，氛围感和生日照都出片",
     "description_en": "Red ruffles — great for moody and birthday shoots",
     "category": "服装",
@@ -543,7 +543,11 @@
     ],
     "image": "assets/wardrobe/red-ruffle-asymmetric-dress/product-1.webp",
     "images": [
-      "assets/wardrobe/red-ruffle-asymmetric-dress/product-1.webp"
+      "assets/wardrobe/red-ruffle-asymmetric-dress/product-1.webp",
+      "assets/wardrobe/red-ruffle-asymmetric-dress/product-2.webp",
+      "assets/wardrobe/red-ruffle-asymmetric-dress/product-3.webp",
+      "assets/wardrobe/red-ruffle-asymmetric-dress/product-4.webp",
+      "assets/wardrobe/red-ruffle-asymmetric-dress/product-5.webp"
     ],
     "imageSample": false,
     "look": "",
