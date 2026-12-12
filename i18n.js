@@ -104,6 +104,20 @@
     '欢迎带图来问档期': 'Send us a picture and ask about availability', '照片 + 视频': 'Photos + video', '价格须知': 'Pricing',
 
     // 我的拍摄订单
+    '密钥': 'Booking key', '查看': 'View', '请输入密钥': 'Please enter your booking key', '这台设备提交过': 'Submitted on this device',
+    '联系方式': 'Contact', '微信号 / 小红书号 / 手机': 'WeChat / RED ID / phone', '提交约拍单': 'Submit booking', '请留下联系方式': 'Please leave a contact',
+    '约拍单已提交': 'Booking submitted', '记好密钥，用它在「我的拍摄订单」看回复': 'Keep this key — use it in My bookings to see replies',
+    '复制密钥': 'Copy key', '查看订单': 'View booking', '密钥已复制': 'Key copied', '待回复': 'Awaiting reply', '沟通中': 'In discussion',
+    '待你确认': 'Waiting for you', '已完成': 'Completed', '已取消': 'Cancelled', '拍摄方案': 'Shoot plan', '拍摄信息': 'Shoot info',
+    '留言': 'Messages', '还没有留言': 'No messages yet', '想补充或修改什么': 'Anything to add or change?', '发送留言': 'Send',
+    '留言已发送': 'Message sent', '确认方案': 'Confirm plan', '确认这个拍摄方案吗？': 'Confirm this shoot plan?', '加到日历': 'Add to calendar',
+    '取消这张订单': 'Cancel this booking', '订单已取消': 'Booking cancelled', '确定取消吗？可以写一下原因（可不填）': 'Cancel this booking? You can add a reason (optional)',
+    '方案已经发给你了，看看没问题就确认': 'The plan is ready — confirm if it looks good', '修改约拍单': 'Edit booking', '保存修改': 'Save changes',
+    '已保存修改': 'Changes saved', '不改了': 'Never mind', '正在修改': 'Editing', '我': 'Me',
+    '喜欢的风格': 'Preferred style', '希望日期': 'Preferred date', '希望时间': 'Preferred time', '拍摄地点': 'Location', '套餐': 'Package',
+    '拍摄类型': 'Shoot type', '服装道具': 'Wardrobe', '（修改了约拍单）': '(edited the booking)', '已确认': 'Confirmed',
+    '提交太频繁了，过几分钟再试': 'Too many submissions — try again in a few minutes', '没有找到这个密钥对应的订单': 'No booking found for this key',
+    '密钥格式不对': 'That key doesn’t look right', '方案已经发出，想改请留言': 'The plan has been sent — leave a message to change it',
     '拍摄暗号': 'Booking code', '查看拍摄': 'View booking', '请输入拍摄暗号': 'Please enter your booking code', '请重新输入暗号': 'Please re-enter the code',
     '已确认': 'Confirmed', '待确认 / 讨论中': 'Pending / in discussion', '日期与时间': 'Date & time', '地点': 'Location', '集合地址': 'Meeting point',
     '人数': 'People', '价格 / 定金': 'Price / deposit', '拍摄备注': 'Notes', '补充 / 修改建议': 'Comments / change requests', '暂无建议': 'No comments yet',
@@ -115,7 +129,7 @@
     '类型': 'Type', '地址': 'Address', '拍摄说明': 'Notes', '费用备注': 'Payment notes',
 
     // 工作台（我的版本）
-    '多设备预览': 'Device preview', 'Supabase 连接': 'Supabase connection', '管理员邮箱': 'Admin email', '密码': 'Password', '登录管理后台': 'Log in',
+    '多设备预览': 'Device preview', 'Supabase 连接': 'Supabase connection', '管理员邮箱': 'Admin email', '邮箱': 'Email', '选填，收回执': 'Optional, for a receipt', '已回复，邮件已发给客人': 'Replied and emailed', '密码': 'Password', '登录管理后台': 'Log in',
     '退出登录': 'Log out', '登录成功': 'Logged in', '创建 / 编辑拍摄事件': 'Create / edit a shoot', '拍摄标题': 'Shoot title', '开始时间': 'Start time',
     '结束时间': 'End time', '详细地址': 'Full address', '价格 / 定金备注': 'Price / deposit notes', '服装、道具、拍摄备注': 'Outfits, props and notes',
     '拍摄暗号（可自定义）': 'Booking code (customisable)', '自动推荐': 'Suggest one', '保存拍摄事件': 'Save shoot', '清空表单': 'Clear form',

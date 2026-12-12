@@ -13,3 +13,4 @@ supabase/.branches/
 
 # unwatermarked photo originals (never publish)
 originals/
+约拍单测试.py
