@@ -55,6 +55,7 @@
     '喜欢的风格': 'Preferred style', '清新自然': 'Fresh & natural', '氛围感': 'Atmospheric', '电影感': 'Cinematic', '明亮活泼': 'Bright & lively',
     '暗调情绪': 'Dark & moody', '梦幻唯美': 'Dreamy', '故事感': 'Story-driven', '其他风格': 'Other style', '想要什么风格': 'What style would you like?',
     '拍摄人数': 'Number of people', '日期和时间': 'Date & time', '上午': 'Morning', '下午': 'Afternoon', '傍晚 / 日落': 'Evening / sunset',
+    '两位摄影师的设备都可以用，想用哪台说一声': "Both photographers' cameras are available, just tell us which one you'd like",
     '妆造': 'Makeup & styling', '不需要': 'Not needed', '约妆': 'Makeup', '妆 + 造型': 'Makeup + styling', '接送': 'Pick-up', '需要接送': 'Need a ride',
     '需要': 'Yes', '上车地点': 'Pick-up spot', '价格整理中': 'Price coming soon', '油费整理中': 'Fuel cost coming soon', '妆造和接送': 'Makeup, styling & rides',
     '只约妆造（不拍照）': 'Makeup & styling only (no shoot)', '全女团队': 'All-women team', '摄影': 'Photography', '摄影 · 造型': 'Photography · Styling',
