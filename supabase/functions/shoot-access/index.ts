@@ -40,6 +40,7 @@ function cleanEnquiry(raw: unknown) {
     people: Math.min(Math.max(parseInt(String(e.people)) || 1, 1), 30),
     date: /^\d{4}-\d{2}-\d{2}$/.test(String(e.date || '')) ? String(e.date) : null,
     time: str(e.time, 20), location: str(e.location, 20), items: list(e.items, 40, 80), album: str(e.album, 80),
+    makeup: str(e.makeup, 30), ride: str(e.ride, 20), pickup: str(e.pickup, 80),
   };
 }
 const EVENT_COLS = 'id,title,category,start_at,end_at,location,address,people,payment_note,notes,status,version,source,contact,email,enquiry,studio_unread,confirmed_at,created_at';
@@ -75,7 +76,9 @@ const studioMail = (subject: string, rows: [string, unknown][]) =>
 const orderLink = (code: string): [string, string] => ['查看订单', `${SITE}?code=${encodeURIComponent(code)}#myshoot`];
 const enquiryRows = (q: ReturnType<typeof cleanEnquiry>): [string, unknown][] => [
   ['套餐', q.package], ['拍摄类型', q.type], ['风格', q.styles.join('、')], ['人数', q.people],
-  ['希望日期', [q.date, q.time].filter(Boolean).join(' ')], ['地点', q.location], ['服装道具', q.items.join('、')],
+  ['希望日期', [q.date, q.time].filter(Boolean).join(' ')], ['地点', q.location],
+  ['妆造', q.makeup && q.makeup !== '不需要' ? q.makeup : ''], ['接送', q.ride === '需要接送' ? ['需要', q.pickup].filter(Boolean).join(' · ') : ''],
+  ['服装道具', q.items.join('、')],
 ];
 const nzTime = (iso: string | null) => iso ? new Date(iso).toLocaleString('zh-CN', { timeZone: 'Pacific/Auckland', dateStyle: 'medium', timeStyle: 'short' }) : '';
 
