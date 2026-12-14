@@ -135,7 +135,7 @@
     '类型': 'Type', '地址': 'Address', '拍摄说明': 'Notes', '费用备注': 'Payment notes',
 
     // 工作台（我的版本）
-    '多设备预览': 'Device preview', 'Supabase 连接': 'Supabase connection', '管理员邮箱': 'Admin email', '邮箱': 'Email', '相机': 'Cameras', '想用的相机': 'Preferred camera', '都可以': 'Any', '富士 X-T30': 'Fujifilm X-T30', '松下 G100': 'Panasonic G100', '手机': 'Phone', '胶片色调': 'Film-like colour', '直出好看': 'Great straight out of camera', '长焦拍站姐视角': 'Telephoto for fansite-style shots', '照片 + 视频': 'Photo + video', '小米15 Pro 徕卡 / iPhone': 'Xiaomi 15 Pro (Leica) / iPhone', '当场就能发': 'Ready to post right away', '加微信细聊': 'Chat with us on WeChat', '几个人拍': 'How many people', '几位摄影师': 'How many photographers', '是这个套餐吗？': 'Is this the package?', '1 人': '1 person', '2 人': '2 people', '3 人': '3 people', '4 人': '4 people', '1 位（单机位）': '1 (one camera)', '2 位（双机位）': '2 (two cameras)', '微信名：纸苹果': 'WeChat name: 纸苹果', '复制微信号': 'Copy WeChat ID', '微信号已复制': 'WeChat ID copied', '建议填写，收回执和回复提醒': 'Recommended: get a receipt and reply alerts', '已回复，邮件已发给客人': 'Replied and emailed', '密码': 'Password', '登录管理后台': 'Log in',
+    '多设备预览': 'Device preview', 'Supabase 连接': 'Supabase connection', '管理员邮箱': 'Admin email', '邮箱': 'Email', '相机': 'Cameras', '想用的相机': 'Preferred camera', '都可以': 'Any', '富士 X-T30': 'Fujifilm X-T30', '松下 G100': 'Panasonic G100', '手机': 'Phone', '胶片色调': 'Film-like colour', '直出好看': 'Great straight out of camera', '长焦拍站姐视角': 'Telephoto for fansite-style shots', '照片 + 视频': 'Photo + video', '小米15 Pro 徕卡 / iPhone': 'Xiaomi 15 Pro (Leica) / iPhone', '当场就能发': 'Ready to post right away', '预估费用': 'Estimated cost', '套餐还没选': 'No package picked yet', '加微信细聊': 'Chat with us on WeChat', '几个人拍': 'How many people', '几位摄影师': 'How many photographers', '是这个套餐吗？': 'Is this the package?', '1 人': '1 person', '2 人': '2 people', '3 人': '3 people', '4 人': '4 people', '1 位（单机位）': '1 (one camera)', '2 位（双机位）': '2 (two cameras)', '微信名：纸苹果': 'WeChat name: 纸苹果', '复制微信号': 'Copy WeChat ID', '微信号已复制': 'WeChat ID copied', '建议填写，收回执和回复提醒': 'Recommended: get a receipt and reply alerts', '已回复，邮件已发给客人': 'Replied and emailed', '密码': 'Password', '登录管理后台': 'Log in',
     '退出登录': 'Log out', '登录成功': 'Logged in', '创建 / 编辑拍摄事件': 'Create / edit a shoot', '拍摄标题': 'Shoot title', '开始时间': 'Start time',
     '结束时间': 'End time', '详细地址': 'Full address', '价格 / 定金备注': 'Price / deposit notes', '服装、道具、拍摄备注': 'Outfits, props and notes',
     '拍摄暗号（可自定义）': 'Booking code (customisable)', '自动推荐': 'Suggest one', '保存拍摄事件': 'Save shoot', '清空表单': 'Clear form',
@@ -149,6 +149,11 @@
   var hrs = function (n) { return n + (n === '1' ? ' hr' : ' hrs'); };
   var P = [
     [/^回执已发到 (.+)，没收到看看垃圾箱$/, function (m) { return 'Receipt sent to ' + m[1] + '. Not there? Check spam.'; }],
+    [/^\$(\d+) 起$/, function (m) { return 'from $' + m[1]; }],
+    [/^化妆 × (\d+)$/, function (m) { return 'Makeup × ' + m[1]; }],
+    [/^造型 × (\d+)$/, function (m) { return 'Styling × ' + m[1]; }],
+    [/^现场后勤 × (\d+)h$/, function (m) { return 'On-site help × ' + m[1] + 'h'; }],
+    [/^接送（起）$/, function () { return 'Ride (from)'; }],
     [/^样片 (\d+)$/, function (m) { return 'Samples ' + m[1]; }],
     [/^(\d+) 件$/, function (m) { return m[1] + (m[1] === '1' ? ' item' : ' items'); }],
     [/^第 (\d+) 张$/, function (m) { return 'Photo ' + m[1]; }],

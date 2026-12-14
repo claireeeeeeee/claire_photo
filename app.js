@@ -281,7 +281,22 @@ function renderCameras(){const cams=site.cameras||[];
  const sync=()=>{const on=$$('[data-camera].active').map(b=>b.dataset.camera).filter(n=>n!=='都可以');$$('[data-camera]').forEach(b=>{if(b.dataset.camera==='都可以')b.classList.toggle('active',!on.length)});hid.value=on.join('、')||'都可以'};
  const setCamera=v=>{const on=String(v||'').split('、');$$('[data-camera]').forEach(b=>b.classList.toggle('active',b.dataset.camera!=='都可以'&&on.includes(b.dataset.camera)));sync()};
  $$('[data-camera]').forEach(b=>b.onclick=()=>{if(b.dataset.camera==='都可以')$$('[data-camera]').forEach(x=>x.classList.remove('active'));else b.classList.toggle('active');sync()});setCamera(hid.value);window.__setCamera=setCamera}
-function renderAddons(){const ad=site.addons||{},mk=ad.makeup||[],ride=ad.ride;
+// 预估费用：套餐 + 化妆 / 造型（按人数）+ 接送起步价 + 现场后勤（按套餐时长）
+function renderEstimate(){const box=$('#estimate'),f=$('#enquiryForm');if(!box||!f)return;
+ const ad=site.addons||{},mk=ad.makeup||[],ride=ad.ride||{},help=ride.help;
+ const pv=f.elements.package?.value||'',k=(site.series||[]).flatMap(s=>s.packages).find(x=>PKG_V(x)===pv);
+ const ppl=Math.max(1,Number(f.elements.people?.value)||1),rows=[];let from=false;
+ if(k)rows.push([k.name,k.price]);
+ const mkOn=String(f.elements.makeup?.value||'').split(' + ');
+ mk.forEach(m=>{if(mkOn.includes(m.name)&&m.price!=null)rows.push([ppl>1?`${m.name} × ${ppl}`:m.name,m.price*ppl])});
+ const rv=f.elements.ride?.value||'不需要';
+ if(rv!=='不需要'&&ride.price!=null){rows.push([`${ride.name||'接送'}（起）`,ride.price]);if(ride.from)from=true}
+ if(help&&rv.includes(help.name)&&k)rows.push([`${help.name} × ${k.hours}h`,help.price*k.hours]);
+ if(!rows.length){box.classList.add('hidden');return}
+ const total=rows.reduce((s,r)=>s+r[1],0);
+ box.classList.remove('hidden');
+ box.innerHTML=`<h3>预估费用</h3><dl>${rows.map(r=>`<div><dt>${safe(r[0])}</dt><dd>$${r[1]}</dd></div>`).join('')}</dl><p class="est-total">$${total}${from?' 起':''}</p>${k?'':'<p class="small muted">套餐还没选</p>'}`}
+function renderAddons(){const ef=$('#enquiryForm');if(ef&&!ef.dataset.est){ef.dataset.est=1;['click','change','input'].forEach(t=>ef.addEventListener(t,()=>setTimeout(renderEstimate,0)))}setTimeout(renderEstimate,0);const ad=site.addons||{},mk=ad.makeup||[],ride=ad.ride;
  // 化妆、造型分开勾选；存成一个字符串（「化妆 + 造型」/「不需要」），数据库和函数不用改
  const box=$('#makeupChips'),hid=$('#makeupInput');
  if(box)box.innerHTML=mk.map(m=>`<button type="button" class="chip" data-makeup="${safe(m.name)}">${safe(m.name)} · ${addonPrice(m)}</button>`).join('');
