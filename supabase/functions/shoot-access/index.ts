@@ -77,7 +77,7 @@ const orderLink = (code: string): [string, string] => ['查看订单', `${SITE}?
 const enquiryRows = (q: ReturnType<typeof cleanEnquiry>): [string, unknown][] => [
   ['套餐', q.package], ['拍摄类型', q.type], ['风格', q.styles.join('、')], ['人数', q.people],
   ['希望日期', [q.date, q.time].filter(Boolean).join(' ')], ['地点', q.location],
-  ['妆造', q.makeup && q.makeup !== '不需要' ? q.makeup : ''], ['接送', q.ride === '需要接送' ? ['需要', q.pickup].filter(Boolean).join(' · ') : ''],
+  ['妆造', q.makeup && q.makeup !== '不需要' ? q.makeup : ''], ['接送', q.ride && q.ride !== '不需要' ? [q.ride === '需要接送' ? '需要' : q.ride, q.pickup].filter(Boolean).join(' · ') : ''],
   ['服装道具', q.items.join('、')],
 ];
 const nzTime = (iso: string | null) => iso ? new Date(iso).toLocaleString('zh-CN', { timeZone: 'Pacific/Auckland', dateStyle: 'medium', timeStyle: 'short' }) : '';

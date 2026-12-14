@@ -160,8 +160,12 @@
     "ride": {
       "name": "接送",
       "by": "tianxiao",
-      "price": null,
-      "note": "油费按路程算"
+      "price": 15,
+      "from": true,
+      "help": {
+        "name": "现场后勤",
+        "price": 10
+      }
     }
   }
 }

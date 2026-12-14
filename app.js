@@ -136,7 +136,7 @@ const rememberCode=c=>{try{localStorage.setItem(CODES_KEY,JSON.stringify([c,...m
 function renderRecentCodes(){const box=$('#recentCodes');if(!box)return;const l=myCodes();box.innerHTML=l.length?`<span class="small muted">这台设备提交过</span>${l.map(c=>`<button type="button" class="chip" data-code="${safe(c)}">${safe(c)}</button>`).join('')}`:'';box.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{$('#guestCode').value=b.dataset.code;$('#lookupBtn').click()})}
 $('#enquiryForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
  const styles=[...$$('[data-style].active').map(x=>x.dataset.style),$('[data-style-other]')?.classList.contains('active')?String(f.get('style_other')||'').trim():''].filter(Boolean);
- const enquiry={package:f.get('package'),type:f.get('type')==='其他'?(String(f.get('type_other')||'').trim()||'其他'):f.get('type'),styles,people:f.get('people'),date:f.get('date')||null,time:f.get('time'),location:f.get('location'),makeup:f.get('makeup')||'不需要',ride:f.get('ride')||'不需要',pickup:f.get('ride')==='需要接送'?String(f.get('pickup')||'').trim():'',items:items.filter(i=>selected.has(i.id)).map(i=>i.name),album:sessionStorage.getItem('claireAlbum')||''};
+ const enquiry={package:f.get('package'),type:f.get('type')==='其他'?(String(f.get('type_other')||'').trim()||'其他'):f.get('type'),styles,people:f.get('people'),date:f.get('date')||null,time:f.get('time'),location:f.get('location'),makeup:f.get('makeup')||'不需要',ride:f.get('ride')||'不需要',pickup:f.get('ride')&&f.get('ride')!=='不需要'?String(f.get('pickup')||'').trim():'',items:items.filter(i=>selected.has(i.id)).map(i=>i.name),album:sessionStorage.getItem('claireAlbum')||''};
  const contact=String(f.get('contact')||'').trim();if(!contact){toast('请留下联系方式');e.target.elements.contact.focus();return}const email=String(f.get('email')||'').trim();
  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
  if(editingCode){try{await guestCall('revise',{code:editingCode,enquiry,contact,email});const c=editingCode;stopEditing();toast('已保存修改');$('#guestCode').value=c;location.hash='#myshoot';await loadGuest(c)}catch(err){toast(err.message)}finally{btn.disabled=false}return}
@@ -178,7 +178,7 @@ const planGrid=rows=>`<div class="plan-grid">${rows.map(([k,v])=>`<div><span>${k
 const thread=(list,me)=>(list||[]).map(x=>{const st=x.author==='studio';return`<div class="msg ${st?'studio':'guest'}"><small>${st?(me==='studio'?'我们':STUDIO_NAME):(me==='studio'?'客人':'我')} · ${safe(x.created_at?formatDate(x.created_at):'')}</small><div>${safe(x.message)}</div></div>`}).join('')||'<p class="muted small">还没有留言</p>';
 function renderGuest(){const e=activeEvent,q=e.enquiry||{};$('#guestPlan').classList.remove('hidden');
  const plan=e.start_at?[['日期与时间',`${formatDate(e.start_at)} — ${formatDate(e.end_at)}`],['地点',e.location],['集合地址',e.address],['价格 / 定金',e.payment_note],['拍摄备注',e.notes]]:[];
- const asked=e.source==='enquiry'?[['套餐',q.package],['拍摄类型',q.type],['喜欢的风格',(q.styles||[]).join('、')],['人数',q.people],['希望日期',q.date],['希望时间',q.time],['拍摄地点',q.location],['妆造',q.makeup&&q.makeup!=='不需要'?q.makeup:''],['接送',q.ride==='需要接送'?(q.pickup?`需要 · ${q.pickup}`:'需要'):''],['服装道具',(q.items||[]).join('、')],['联系方式',e.contact]]:[['拍摄类型',e.category],['人数',e.people]];
+ const asked=e.source==='enquiry'?[['套餐',q.package],['拍摄类型',q.type],['喜欢的风格',(q.styles||[]).join('、')],['人数',q.people],['希望日期',q.date],['希望时间',q.time],['拍摄地点',q.location],['妆造',q.makeup&&q.makeup!=='不需要'?q.makeup:''],['接送',rideText(q)],['服装道具',(q.items||[]).join('、')],['联系方式',e.contact]]:[['拍摄类型',e.category],['人数',e.people]];
  const open=e.status!=='cancelled',canCancel=['new','discussing','pending'].includes(e.status);
  $('#guestPlan').innerHTML=`<h2>${safe(e.title)}</h2><span class="status s-${safe(e.status)}">${STATUS[e.status]||safe(e.status)}</span>
   ${e.status==='pending'?'<p class="small hint-pending">方案已经发给你了，看看没问题就确认</p>':''}
@@ -206,7 +206,7 @@ async function listEvents(){if(!sb)return;let {data,error}=await sb.from('shoots
  data=(data||[]).sort((a,b)=>(b.studio_unread-a.studio_unread)||((RANK[a.status]??9)-(RANK[b.status]??9))||(new Date(b.created_at)-new Date(a.created_at)));
  setBadge(data.filter(e=>e.studio_unread).length);
  $('#eventList').innerHTML=data.map(e=>{const q=e.enquiry||{},when=e.start_at?formatDate(e.start_at):(q.date?`希望 ${q.date} ${q.time||''}`:'时间待定');
-  const sum=e.source==='enquiry'?[q.package,(q.styles||[]).join('、'),q.location,q.makeup&&q.makeup!=='不需要'?q.makeup:'',q.ride==='需要接送'?'接送':'',(q.items||[]).length?`道具 ${q.items.length} 件`:''].filter(Boolean).join(' · '):(e.location||'地点待定');
+  const sum=e.source==='enquiry'?[q.package,(q.styles||[]).join('、'),q.location,q.makeup&&q.makeup!=='不需要'?q.makeup:'',q.ride&&q.ride!=='不需要'?'接送':'',(q.items||[]).length?`道具 ${q.items.length} 件`:''].filter(Boolean).join(' · '):(e.location||'地点待定');
   return`<div class="event-card ${e.studio_unread?'unread':''}" data-card="${e.id}"><b>${safe(e.title)}</b> <span class="status s-${safe(e.status)}">${STATUS[e.status]||safe(e.status)}</span>${e.studio_unread?' <span class="new-dot">新</span>':''}
   <p class="small muted">${safe(when)}${e.contact?` · 联系 <b class="contact">${safe(e.contact)}</b>`:''}${e.email?` · ${safe(e.email)}`:''} · ${e.source==='enquiry'?'约拍单':'工作台创建'} ${safe(formatDate(e.created_at))}</p>${sum?`<p class="small">${safe(sum)}</p>`:''}
   <div class="actions"><button class="btn outline" data-open="${e.id}">详情和留言</button><button class="btn outline" data-edit="${e.id}">${e.start_at?'改方案':'发方案'}</button>
@@ -225,7 +225,7 @@ async function studioCall(action,body){const {data:{session}}=await sb.auth.getS
 async function openThread(e){const box=$(`#thread-${e.id}`);if(!box)return;if(!box.classList.contains('hidden')){box.classList.add('hidden');return}box.classList.remove('hidden');box.innerHTML='<p class="small muted">加载中…</p>';
  if(e.studio_unread){await sb.from('shoots').update({studio_unread:false}).eq('id',e.id);e.studio_unread=false;box.closest('.event-card')?.classList.remove('unread');box.closest('.event-card')?.querySelector('.new-dot')?.remove();pollStudio()}
  const q=e.enquiry||{};let {data:rows,error}=await sb.from('shoot_feedback').select('message,created_at,author').eq('shoot_id',e.id).order('created_at',{ascending:true});
- box.innerHTML=`${e.source==='enquiry'?planGrid([['套餐',q.package],['拍摄类型',q.type],['喜欢的风格',(q.styles||[]).join('、')],['人数',q.people],['希望日期',q.date],['希望时间',q.time],['拍摄地点',q.location],['妆造',q.makeup&&q.makeup!=='不需要'?q.makeup:''],['接送',q.ride==='需要接送'?(q.pickup?`需要 · ${q.pickup}`:'需要'):''],['服装道具',(q.items||[]).join('、')],['参考相册',q.album],['联系方式',e.contact],['邮箱',e.email]]):''}
+ box.innerHTML=`${e.source==='enquiry'?planGrid([['套餐',q.package],['拍摄类型',q.type],['喜欢的风格',(q.styles||[]).join('、')],['人数',q.people],['希望日期',q.date],['希望时间',q.time],['拍摄地点',q.location],['妆造',q.makeup&&q.makeup!=='不需要'?q.makeup:''],['接送',rideText(q)],['服装道具',(q.items||[]).join('、')],['参考相册',q.album],['联系方式',e.contact],['邮箱',e.email]]):''}
   <div class="thread">${error?safe(error.message):thread(rows,'studio')}</div><textarea rows="3" id="reply-${e.id}" placeholder="回复客人"></textarea><div class="actions"><button class="btn dark" data-reply="${e.id}">回复</button></div>`;
  box.querySelector('[data-reply]').onclick=async()=>{const t=$(`#reply-${e.id}`),message=t.value.trim();if(!message)return toast('请填写回复');try{await studioCall('reply',{id:e.id,message})}catch(err){return toast(err.message)}toast(e.email?'已回复，邮件已发给客人':'已回复');await listEvents();openThread({...e,status:e.status==='new'?'discussing':e.status,studio_unread:false})}}
 // 新单提醒：登录后每分钟查一次未读（新约拍单、客人留言、确认、取消）
@@ -244,7 +244,9 @@ $('#packageSelect').innerHTML=series.flatMap(g=>g.packages.map(k=>{const v=`${k.
 if($('#teamNote'))$('#teamNote').textContent=site.team||'';renderAddons();
 $('#aboutGrid').innerHTML=(site.photographers||[]).map(p=>`<article class="char${p.avatar?'':' no-ava'}">${p.avatar?`<div class="char-ava"><img src="${safe(p.avatar)}" alt="${safe(p.name)}"></div>`:''}<div class="char-body"><h3>${p.color?`<i class="by-dot" style="--c:${safe(p.color)}"></i>`:''}${safe(p.name)}</h3>${p.role?`<p class="role" style="--c:${safe(p.color||'var(--accent)')}">${safe(p.role)}</p>`:''}${p.tags?`<ul class="tags">${String(p.tags).split(' · ').filter(Boolean).map(t=>`<li>${safe(t)}</li>`).join('')}</ul>`:''}${p.gear?`<ul class="gear">${String(p.gear).split(' · ').filter(Boolean).map(t=>`<li>${safe(t)}</li>`).join('')}</ul>`:''}${p.id&&albums.some(a=>a.published!==false&&!a.spot&&albumBys(a).includes(p.id))?`<button type="button" class="by-see" data-see-by="${safe(p.id)}" style="--c:${safe(p.color||'var(--accent)')}">看${safe(p.mark||p.name)}拍的 ›</button>`:''}</div></article>`).join('')+(site.gearNote?`<p class="gear-note gear-share">${safe(site.gearNote)}</p>`:'')}
 // 妆造 / 接送：site.json addons；price 为 null 时显示「整理中」
-const addonPrice=(a,none='价格整理中')=>a&&a.price!=null&&a.price!==''?`$${a.price}`:none;
+const addonPrice=(a,none='价格整理中')=>a&&a.price!=null&&a.price!==''?`$${a.price}${a.from?' 起':''}`:none;
+const ridePrice=(r,v)=>{const h=r&&r.help;return addonPrice(r)+(h&&(v===undefined||v.includes(h.name))?` · ${h.name} +$${h.price}`:'')};
+const rideText=q=>q.ride&&q.ride!=='不需要'?[q.ride==='需要接送'?'需要':q.ride,q.pickup].filter(Boolean).join(' · '):'';
 const whoOf=by=>String(by||'').split(',').map(id=>personOf(id.trim())).filter(Boolean);
 const whoHTML=by=>whoOf(by).map(p=>`<span class="who-chip" style="--c:${safe(p.color||'var(--accent)')}"><i></i>${safe(p.mark||p.name)}</span>`).join('');
 function renderAddons(){const ad=site.addons||{},mk=ad.makeup||[],ride=ad.ride;
@@ -254,10 +256,10 @@ function renderAddons(){const ad=site.addons||{},mk=ad.makeup||[],ride=ad.ride;
  const syncMk=()=>{if(hid)hid.value=$$('[data-makeup].active').map(b=>b.dataset.makeup).join(' + ')||'不需要'};
  const setMakeup=v=>{const on=String(v||'').split(' + ');$$('[data-makeup]').forEach(b=>b.classList.toggle('active',on.includes(b.dataset.makeup)));syncMk()};
  $$('[data-makeup]').forEach(b=>b.onclick=()=>{b.classList.toggle('active');syncMk()});
- const rs=$('#rideSelect'),pk=$('#pickupInput');const rideNote=()=>{const on=rs.value!=='不需要';pk.classList.toggle('hidden',!on);$('#rideNote').textContent=on&&ride?addonPrice(ride,'油费整理中'):''};
+ const rs=$('#rideSelect'),pk=$('#pickupInput');const rideNote=()=>{const on=rs.value!=='不需要';pk.classList.toggle('hidden',!on);$('#rideNote').textContent=on&&ride?ridePrice(ride,rs.value):''};
  if(rs){rs.onchange=()=>{rideNote();if(rs.value!=='不需要')pk.focus()};rideNote()}
  const ps=$('#packageSelect');if(ps&&box)ps.addEventListener('change',()=>{if(ps.value.startsWith('不拍照')&&hid.value==='不需要'&&mk.length)setMakeup(mk[0].name)});
- const list=$('#addonList');if(list)list.innerHTML=mk.map(m=>`<div class="svc-item"><h3>${safe(m.name)}</h3><div class="who-row">${whoHTML(m.by)}</div><p class="addon-price">${addonPrice(m)}</p></div>`).join('')+(ride?`<div class="svc-item"><h3>${safe(ride.name||'接送')}</h3><div class="who-row">${whoHTML(ride.by)}</div><p class="addon-price">${addonPrice(ride,'油费整理中')}</p></div>`:'');
+ const list=$('#addonList');if(list)list.innerHTML=mk.map(m=>`<div class="svc-item"><h3>${safe(m.name)}</h3><div class="who-row">${whoHTML(m.by)}</div><p class="addon-price">${addonPrice(m)}</p></div>`).join('')+(ride?`<div class="svc-item"><h3>${safe(ride.name||'接送')}</h3><div class="who-row">${whoHTML(ride.by)}</div><p class="addon-price">${ridePrice(ride)}</p></div>`:'');
  window.__setMakeup=setMakeup;window.__rideNote=rideNote}
 // 选套餐：点卡片选中，「约这个」跳到约拍并带上套餐
 function pickPackage(card){$$('#packageList .pkg.picked').forEach(c=>{if(c!==card)c.classList.remove('picked')});card.classList.add('picked')}
