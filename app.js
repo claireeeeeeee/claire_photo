@@ -252,8 +252,9 @@ function renderCameras(){const cams=site.cameras||[];
  const list=$('#cameraList');if(list)list.innerHTML=cams.map(c=>`<div class="svc-item"><h3>${safe(c.name)}</h3><div class="who-row">${whoHTML(c.by)}</div><ul class="tags cam-tags">${(c.tags||[]).map(t=>`<li>${safe(t)}</li>`).join('')}</ul></div>`).join('');
  const box=$('#cameraChips'),hid=$('#cameraInput');if(!box)return;
  box.innerHTML=['都可以',...cams.map(c=>c.name)].map(n=>`<button type="button" class="chip" data-camera="${safe(n)}">${safe(n)}</button>`).join('');
- const setCamera=v=>{const ok=$$('[data-camera]').some(b=>b.dataset.camera===v)?v:'都可以';$$('[data-camera]').forEach(b=>b.classList.toggle('active',b.dataset.camera===ok));hid.value=ok};
- $$('[data-camera]').forEach(b=>b.onclick=()=>setCamera(b.dataset.camera));setCamera(hid.value);window.__setCamera=setCamera}
+ const sync=()=>{const on=$$('[data-camera].active').map(b=>b.dataset.camera).filter(n=>n!=='都可以');$$('[data-camera]').forEach(b=>{if(b.dataset.camera==='都可以')b.classList.toggle('active',!on.length)});hid.value=on.join('、')||'都可以'};
+ const setCamera=v=>{const on=String(v||'').split('、');$$('[data-camera]').forEach(b=>b.classList.toggle('active',b.dataset.camera!=='都可以'&&on.includes(b.dataset.camera)));sync()};
+ $$('[data-camera]').forEach(b=>b.onclick=()=>{if(b.dataset.camera==='都可以')$$('[data-camera]').forEach(x=>x.classList.remove('active'));else b.classList.toggle('active');sync()});setCamera(hid.value);window.__setCamera=setCamera}
 function renderAddons(){const ad=site.addons||{},mk=ad.makeup||[],ride=ad.ride;
  // 化妆、造型分开勾选；存成一个字符串（「化妆 + 造型」/「不需要」），数据库和函数不用改
  const box=$('#makeupChips'),hid=$('#makeupInput');
