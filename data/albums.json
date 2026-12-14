@@ -220,14 +220,24 @@
     "cover": "assets/portfolio/grad-01/01.webp",
     "images": [
       "assets/portfolio/grad-01/01.webp",
-      "assets/portfolio/grad-01/02.webp"
+      "assets/portfolio/grad-01/02.webp",
+      "assets/portfolio/grad-01/03.webp",
+      "assets/portfolio/grad-01/04.webp",
+      "assets/portfolio/grad-01/05.webp"
     ],
     "published": true,
     "tags": [
       "毕业照",
       "多人",
-      "生命力"
-    ]
+      "生命力",
+      "校园",
+      "双人"
+    ],
+    "photo_by": {
+      "assets/portfolio/grad-01/03.webp": "xixi",
+      "assets/portfolio/grad-01/04.webp": "xixi",
+      "assets/portfolio/grad-01/05.webp": "xixi"
+    }
   },
   {
     "id": "cos-commission-01",
@@ -297,5 +307,45 @@
     ],
     "published": true,
     "by": "xixi"
+  },
+  {
+    "id": "makeup-01",
+    "title": "Cos 妆面",
+    "category": "妆面",
+    "character": "第五人格 · 园丁 · 勘探员 · 宝石之国 · 帕帕拉恰 · 恋与深空 · 夏以昼 · 红楼梦 · 林黛玉 · 进击的巨人 · 阿尔敏",
+    "photo_character": {
+      "assets/portfolio/makeup-01/01.webp": "第五人格 · 园丁",
+      "assets/portfolio/makeup-01/02.webp": "宝石之国 · 帕帕拉恰",
+      "assets/portfolio/makeup-01/03.webp": "宝石之国 · 帕帕拉恰",
+      "assets/portfolio/makeup-01/04.webp": "恋与深空 · 夏以昼",
+      "assets/portfolio/makeup-01/05.webp": "恋与深空 · 夏以昼",
+      "assets/portfolio/makeup-01/06.webp": "红楼梦 · 林黛玉",
+      "assets/portfolio/makeup-01/07.webp": "红楼梦 · 林黛玉",
+      "assets/portfolio/makeup-01/08.webp": "第五人格 · 勘探员",
+      "assets/portfolio/makeup-01/09.webp": "第五人格 · 勘探员",
+      "assets/portfolio/makeup-01/10.webp": "进击的巨人 · 阿尔敏",
+      "assets/portfolio/makeup-01/11.webp": "进击的巨人 · 阿尔敏"
+    },
+    "tags": [
+      "Cos 妆",
+      "妆面记录"
+    ],
+    "description": "",
+    "cover": "assets/portfolio/makeup-01/01.webp",
+    "images": [
+      "assets/portfolio/makeup-01/01.webp",
+      "assets/portfolio/makeup-01/02.webp",
+      "assets/portfolio/makeup-01/03.webp",
+      "assets/portfolio/makeup-01/04.webp",
+      "assets/portfolio/makeup-01/05.webp",
+      "assets/portfolio/makeup-01/06.webp",
+      "assets/portfolio/makeup-01/07.webp",
+      "assets/portfolio/makeup-01/08.webp",
+      "assets/portfolio/makeup-01/09.webp",
+      "assets/portfolio/makeup-01/10.webp",
+      "assets/portfolio/makeup-01/11.webp"
+    ],
+    "published": true,
+    "by": "yuting"
   }
 ]
