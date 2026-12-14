@@ -167,5 +167,35 @@
         "price": 10
       }
     }
-  }
+  },
+  "cameras": [
+    {
+      "id": "xt30",
+      "name": "富士 X-T30",
+      "by": "xixi",
+      "tags": [
+        "胶片色调",
+        "直出好看",
+        "长焦拍站姐视角"
+      ]
+    },
+    {
+      "id": "g100",
+      "name": "松下 G100",
+      "by": "xilanhua",
+      "tags": [
+        "照片 + 视频",
+        "Vlog"
+      ]
+    },
+    {
+      "id": "phone",
+      "name": "手机",
+      "by": "xixi,xilanhua",
+      "tags": [
+        "小米15 Pro 徕卡 / iPhone",
+        "当场就能发"
+      ]
+    }
+  ]
 }

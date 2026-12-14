@@ -134,7 +134,7 @@
     '类型': 'Type', '地址': 'Address', '拍摄说明': 'Notes', '费用备注': 'Payment notes',
 
     // 工作台（我的版本）
-    '多设备预览': 'Device preview', 'Supabase 连接': 'Supabase connection', '管理员邮箱': 'Admin email', '邮箱': 'Email', '加微信细聊': 'Chat with us on WeChat', '微信名：纸苹果': 'WeChat name: 纸苹果', '复制微信号': 'Copy WeChat ID', '微信号已复制': 'WeChat ID copied', '建议填写，收回执和回复提醒': 'Recommended: get a receipt and reply alerts', '已回复，邮件已发给客人': 'Replied and emailed', '密码': 'Password', '登录管理后台': 'Log in',
+    '多设备预览': 'Device preview', 'Supabase 连接': 'Supabase connection', '管理员邮箱': 'Admin email', '邮箱': 'Email', '相机': 'Cameras', '想用的相机': 'Preferred camera', '都可以': 'Any', '富士 X-T30': 'Fujifilm X-T30', '松下 G100': 'Panasonic G100', '手机': 'Phone', '胶片色调': 'Film-like colour', '直出好看': 'Great straight out of camera', '长焦拍站姐视角': 'Telephoto for fansite-style shots', '照片 + 视频': 'Photo + video', '小米15 Pro 徕卡 / iPhone': 'Xiaomi 15 Pro (Leica) / iPhone', '当场就能发': 'Ready to post right away', '加微信细聊': 'Chat with us on WeChat', '微信名：纸苹果': 'WeChat name: 纸苹果', '复制微信号': 'Copy WeChat ID', '微信号已复制': 'WeChat ID copied', '建议填写，收回执和回复提醒': 'Recommended: get a receipt and reply alerts', '已回复，邮件已发给客人': 'Replied and emailed', '密码': 'Password', '登录管理后台': 'Log in',
     '退出登录': 'Log out', '登录成功': 'Logged in', '创建 / 编辑拍摄事件': 'Create / edit a shoot', '拍摄标题': 'Shoot title', '开始时间': 'Start time',
     '结束时间': 'End time', '详细地址': 'Full address', '价格 / 定金备注': 'Price / deposit notes', '服装、道具、拍摄备注': 'Outfits, props and notes',
     '拍摄暗号（可自定义）': 'Booking code (customisable)', '自动推荐': 'Suggest one', '保存拍摄事件': 'Save shoot', '清空表单': 'Clear form',
