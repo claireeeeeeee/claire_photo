@@ -307,7 +307,7 @@ function renderAddons(){const ef=$('#enquiryForm');if(ef&&!ef.dataset.est){ef.da
   const keep={};cnt.querySelectorAll('[data-mkn]').forEach(s=>keep[s.dataset.mkn]=Number(s.value));
   cnt.innerHTML=max<2?'':on.map(n=>{const cur=Math.min(max,mkWant[n]||keep[n]||max);return `<label class="mk-count">${safe(n)}几位<select data-mkn="${safe(n)}">${Array.from({length:max},(_,i)=>`<option${i+1===cur?' selected':''}>${i+1}</option>`).join('')}</select></label>`}).join('');
   mkWant={};cnt.querySelectorAll('[data-mkn]').forEach(s=>s.onchange=syncMk);syncMk()};
- const setMakeup=v=>{const on={};String(v||'').split(' + ').forEach(p=>{const m=p.match(/^(.+?)(?: × (\d+))?$/);if(m)on[m[1]]=Number(m[2])||1});$$('[data-makeup]').forEach(b=>b.classList.toggle('active',b.dataset.makeup in on));mkWant=on;mkKey='';drawCounts();syncMk()};
+ const setMakeup=v=>{const on={};String(v||'').split(' + ').forEach(p=>{const m=p.match(/^(.+?)(?: × (\d+))?$/);if(m)on[m[1]]=Number(m[2])||1});$$('[data-makeup]').forEach(b=>b.classList.toggle('active',b.dataset.makeup in on));mkWant=on;mkKey='';drawCounts();syncMk();setTimeout(renderEstimate,0)};
  $$('[data-makeup]').forEach(b=>b.onclick=()=>{b.classList.toggle('active');drawCounts();syncMk()});window.__mkCounts=drawCounts;
  const rs=$('#rideSelect'),pk=$('#pickupInput');const rideNote=()=>{const on=rs.value!=='不需要';pk.classList.toggle('hidden',!on);$('#rideNote').textContent=on&&ride?ridePrice(ride,rs.value):''};
  if(rs){rs.onchange=()=>{rideNote();if(rs.value!=='不需要')pk.focus()};rideNote()}
