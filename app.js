@@ -150,7 +150,7 @@ function startEditing(e){const q=e.enquiry||{},f=$('#enquiryForm'),el=f.elements
  const types=[...el.type.options].map(o=>o.value);if(types.includes(q.type)){el.type.value=q.type;$('#typeOther').classList.add('hidden')}else{el.type.value='其他';el.type_other.value=q.type||'';$('#typeOther').classList.remove('hidden')}
  const known=$$('[data-style]').map(b=>b.dataset.style),styles=q.styles||[];$$('[data-style]').forEach(b=>b.classList.toggle('active',styles.includes(b.dataset.style)));
  const other=styles.filter(x=>!known.includes(x)).join('、');$('[data-style-other]')?.classList.toggle('active',!!other);$('#styleOther').classList.toggle('hidden',!other);el.style_other.value=other;
- el.people.value=String(q.people||1);el.date.value=q.date||'';el.time.value=q.time||el.time.value;el.location.value=q.location||el.location.value;if(el.makeup){el.makeup.value=q.makeup||'不需要';el.ride.value=q.ride||'不需要';el.pickup.value=q.pickup||'';window.__mkNote&&__mkNote();window.__rideNote&&__rideNote()}el.contact.value=e.contact||'';el.email.value=e.email||'';
+ el.people.value=String(q.people||1);el.date.value=q.date||'';el.time.value=q.time||el.time.value;el.location.value=q.location||el.location.value;if(el.makeup){window.__setMakeup?__setMakeup(q.makeup||'不需要'):(el.makeup.value=q.makeup||'不需要');el.ride.value=q.ride||'不需要';el.pickup.value=q.pickup||'';window.__rideNote&&__rideNote()}el.contact.value=e.contact||'';el.email.value=e.email||'';
  selected=new Set(items.filter(i=>(q.items||[]).includes(i.name)).map(i=>i.id));try{localStorage.setItem('claire_selected',JSON.stringify([...selected]))}catch{}updateSelected();
  dropBar();f.insertAdjacentHTML('afterbegin',`<div id="editingBar" class="editing-bar">正在修改 <b>${safe(e.code)}</b><button type="button" class="textbtn" id="stopEdit">不改了</button></div>`);$('#stopEdit').onclick=()=>{stopEditing();location.hash='#myshoot'};
  f.querySelector('[type=submit]').textContent='保存修改';location.hash='#booking';if(el.date.value)$('#enquiryDate').onchange()}
@@ -240,7 +240,7 @@ async function init(){[albums,items,site,favs]=await Promise.all([...['data/albu
 const camIcon='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7.5h3l1.8-2.5h6.4L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 function renderSite(){const series=site.series||[],af='<i class="af tl"></i><i class="af tr"></i><i class="af bl"></i><i class="af br"></i>';
 $('#packageList').innerHTML=series.map(g=>`<section class="series"><h2>${safe(g.title)}<span class="ppl">${safe(g.people)}</span></h2><div class="pkgs">${g.packages.map(k=>{const parts=String(k.name).split(' · '),title=parts.length>1?parts[1]:parts[0],duo=k.shooters>1,val=`${k.name} · $${k.price}/${k.hours}h`;return `<article class="pkg${duo?' duo':''}" data-value="${safe(val)}" tabindex="0" aria-label="${safe(k.name)} NZ$${k.price}"><div class="pkg-head"><h3>${safe(title)}</h3><span class="cams" role="img" aria-label="${k.shooters}位摄影师">${camIcon.repeat(k.shooters)}</span></div><p class="sub">${safe(k.sub)}</p><p class="price"><small>NZ$</small>${k.price}<span>/ ${k.hours}小时</span></p><p class="fit">${safe(k.fit)}</p><p class="per">人均 ${safe(k.perHour)}/小时</p><a class="btn dark pick-btn" href="#booking">约这个</a></article>`}).join('')}</div></section>`).join('');
-$('#packageSelect').innerHTML=series.flatMap(g=>g.packages.map(k=>{const v=`${k.name} · $${k.price}/${k.hours}h`;return `<option value="${safe(v)}">${safe(v)}</option>`})).join('')+'<option>还没想好</option><option>只约妆造（不拍照）</option>';
+$('#packageSelect').innerHTML=series.flatMap(g=>g.packages.map(k=>{const v=`${k.name} · $${k.price}/${k.hours}h`;return `<option value="${safe(v)}">${safe(v)}</option>`})).join('')+'<option>还没想好</option><option>不拍照，只约化妆 / 造型</option>';
 if($('#teamNote'))$('#teamNote').textContent=site.team||'';renderAddons();
 $('#aboutGrid').innerHTML=(site.photographers||[]).map(p=>`<article class="char${p.avatar?'':' no-ava'}">${p.avatar?`<div class="char-ava"><img src="${safe(p.avatar)}" alt="${safe(p.name)}"></div>`:''}<div class="char-body"><h3>${p.color?`<i class="by-dot" style="--c:${safe(p.color)}"></i>`:''}${safe(p.name)}</h3>${p.role?`<p class="role" style="--c:${safe(p.color||'var(--accent)')}">${safe(p.role)}</p>`:''}${p.tags?`<ul class="tags">${String(p.tags).split(' · ').filter(Boolean).map(t=>`<li>${safe(t)}</li>`).join('')}</ul>`:''}${p.gear?`<ul class="gear">${String(p.gear).split(' · ').filter(Boolean).map(t=>`<li>${safe(t)}</li>`).join('')}</ul>`:''}${p.id&&albums.some(a=>a.published!==false&&!a.spot&&albumBys(a).includes(p.id))?`<button type="button" class="by-see" data-see-by="${safe(p.id)}" style="--c:${safe(p.color||'var(--accent)')}">看${safe(p.mark||p.name)}拍的 ›</button>`:''}</div></article>`).join('')+(site.gearNote?`<p class="gear-note gear-share">${safe(site.gearNote)}</p>`:'')}
 // 妆造 / 接送：site.json addons；price 为 null 时显示「整理中」
@@ -248,13 +248,17 @@ const addonPrice=(a,none='价格整理中')=>a&&a.price!=null&&a.price!==''?`$${
 const whoOf=by=>String(by||'').split(',').map(id=>personOf(id.trim())).filter(Boolean);
 const whoHTML=by=>whoOf(by).map(p=>`<span class="who-chip" style="--c:${safe(p.color||'var(--accent)')}"><i></i>${safe(p.mark||p.name)}</span>`).join('');
 function renderAddons(){const ad=site.addons||{},mk=ad.makeup||[],ride=ad.ride;
- const sel=$('#makeupSelect');if(sel)sel.innerHTML='<option>不需要</option>'+mk.map(m=>`<option>${safe(m.name)}</option>`).join('');
- const mkNote=()=>{const m=mk.find(x=>x.name===sel.value);$('#makeupNote').textContent=m?addonPrice(m):''};
+ // 化妆、造型分开勾选；存成一个字符串（「化妆 + 造型」/「不需要」），数据库和函数不用改
+ const box=$('#makeupChips'),hid=$('#makeupInput');
+ if(box)box.innerHTML=mk.map(m=>`<button type="button" class="chip" data-makeup="${safe(m.name)}">${safe(m.name)} · ${addonPrice(m)}</button>`).join('');
+ const syncMk=()=>{if(hid)hid.value=$$('[data-makeup].active').map(b=>b.dataset.makeup).join(' + ')||'不需要'};
+ const setMakeup=v=>{const on=String(v||'').split(' + ');$$('[data-makeup]').forEach(b=>b.classList.toggle('active',on.includes(b.dataset.makeup)));syncMk()};
+ $$('[data-makeup]').forEach(b=>b.onclick=()=>{b.classList.toggle('active');syncMk()});
  const rs=$('#rideSelect'),pk=$('#pickupInput');const rideNote=()=>{const on=rs.value!=='不需要';pk.classList.toggle('hidden',!on);$('#rideNote').textContent=on&&ride?addonPrice(ride,'油费整理中'):''};
- if(sel){sel.onchange=mkNote;mkNote()}if(rs){rs.onchange=()=>{rideNote();if(rs.value!=='不需要')pk.focus()};rideNote()}
- const ps=$('#packageSelect');if(ps&&sel)ps.addEventListener('change',()=>{if(ps.value.startsWith('只约妆造')&&sel.value==='不需要'&&mk.length){sel.value=mk[0].name;mkNote()}});
+ if(rs){rs.onchange=()=>{rideNote();if(rs.value!=='不需要')pk.focus()};rideNote()}
+ const ps=$('#packageSelect');if(ps&&box)ps.addEventListener('change',()=>{if(ps.value.startsWith('不拍照')&&hid.value==='不需要'&&mk.length)setMakeup(mk[0].name)});
  const list=$('#addonList');if(list)list.innerHTML=mk.map(m=>`<div class="svc-item"><h3>${safe(m.name)}</h3><div class="who-row">${whoHTML(m.by)}</div><p class="addon-price">${addonPrice(m)}</p></div>`).join('')+(ride?`<div class="svc-item"><h3>${safe(ride.name||'接送')}</h3><div class="who-row">${whoHTML(ride.by)}</div><p class="addon-price">${addonPrice(ride,'油费整理中')}</p></div>`:'');
- window.__mkNote=mkNote;window.__rideNote=rideNote}
+ window.__setMakeup=setMakeup;window.__rideNote=rideNote}
 // 选套餐：点卡片选中，「约这个」跳到约拍并带上套餐
 function pickPackage(card){$$('#packageList .pkg.picked').forEach(c=>{if(c!==card)c.classList.remove('picked')});card.classList.add('picked')}
 document.addEventListener('click',e=>{const card=e.target.closest('#packageList .pkg');if(!card)return;if(e.target.closest('.pick-btn')){$('#packageSelect').value=card.dataset.value;return}pickPackage(card)});

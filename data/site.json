@@ -146,15 +146,15 @@
     "makeup": [
       {
         "id": "makeup",
-        "name": "约妆",
+        "name": "化妆",
         "by": "yuting",
-        "price": null
+        "price": 75
       },
       {
-        "id": "makeup-styling",
-        "name": "妆 + 造型",
-        "by": "yuting,xilanhua",
-        "price": null
+        "id": "styling",
+        "name": "造型",
+        "by": "xilanhua",
+        "price": 25
       }
     ],
     "ride": {
