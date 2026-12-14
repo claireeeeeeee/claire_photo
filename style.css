@@ -50,3 +50,14 @@ h3 .by-title{margin-left:8px;vertical-align:middle;font-size:12px;padding:3px 8p
 .studio-thread{margin-top:10px;padding:16px;background:var(--paper);border:1px solid var(--line)}
 .nav-badge{display:inline-block;min-width:18px;height:18px;line-height:18px;margin-left:4px;padding:0 5px;border-radius:999px;background:#e07a5f;color:#fff;font-size:11px;text-align:center;vertical-align:1px}
 .editing-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:20px;background:#fff0c2;color:#7a5a00;font-size:13px}.editing-bar b{font-family:ui-monospace,Menlo,monospace}.editing-bar .textbtn{margin-left:auto;text-decoration:underline;color:#7a5a00}
+
+/* 约拍单分步选套餐 */
+.pick-pkgs{display:grid;gap:10px}
+.pick-pkg{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer}
+.pick-pkg.on{border-width:2.5px;border-color:var(--accent);box-shadow:4px 4px 0 var(--ink)}
+.pick-pkg .pp-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pick-pkg b{font-size:16px}
+.pick-pkg .pp-sub{font-size:12px;font-weight:600;color:#fff;background:var(--accent);border-radius:6px;padding:1px 8px}
+.pick-pkg .pp-price{margin-left:auto;font-weight:700}
+.pick-pkg small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
+#enquiryForm .side{position:static;margin:0 0 18px}
