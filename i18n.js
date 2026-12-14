@@ -77,7 +77,7 @@
     '希望日期': 'Preferred date', '希望时间': 'Preferred time', '拍摄环境': 'Setting', '参考相册': 'Reference album',
 
     // 套餐
-    '陪拍套餐': 'Packages', '单人陪拍': 'Solo', '双人陪拍': 'Duo', '室内轻拍': 'Indoor mini', '室内日常': 'Indoor everyday', '单机位': 'One camera',
+    '陪拍套餐': 'Packages', '单人陪拍': 'Solo', '双人陪拍': 'Duo', '室内轻拍': 'Indoor mini', '室内日常': 'Indoor everyday', '体验': 'Taster', '单机位': 'One camera',
     '双机位': 'Two cameras', '自然陪拍': 'Natural', '剧情创作': 'Story-driven', '互动跟拍': 'Interactive', 'CP正片 ': 'CP shoot', '多人合照': 'Group photos',
     '剧情团片': 'Story group shoot', '单人': 'Solo', '双人': 'Duo', '团片 ': 'Group', '约这个': 'Book this', '主题写真': 'Themed portraits',
     '仅室内轻拍支持 1 小时预约': 'Only the indoor mini package can be booked for 1 hour',
