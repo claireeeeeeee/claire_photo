@@ -90,6 +90,7 @@
     '剧情向Cos团片、多人角色互动、主题企划、团体PV创作': 'Story-driven group cosplay, multi-character scenes, themed projects, group PVs',
     '拍摄服务': 'What’s included', '一位摄影师。自然抓拍、动作引导、主题构图，适合日常记录和常规 Cos 正片。':
       'One photographer. Candid shots, posing guidance and themed composition — great for everyday moments and standard cosplay shoots.',
+    '两位合作多次的固定搭档，默契分工不抢机位，审美同频。同一个瞬间留下多个角度，也可以一人拍照一人拍视频，适合剧情向 Cos、CP 正片、主题企划。': 'Two photographers who have shot together many times: in sync, never in each other\'s way, with the same eye. One moment from several angles, or one on photos and one on video. Great for story-driven Cos, CP shoots and themed projects.',
     '两位摄影师。多角度同时拍，或一人拍照一人拍视频，适合剧情向 Cos、CP 正片、主题企划。':
       'Two photographers. Multiple angles at once, or one on photos and one on video — great for story-driven cosplay, CP shoots and themed projects.',
     '拍摄方向': 'Shoot direction', '可提前发参考图，讨论动作、场景、构图和氛围': 'Send reference pictures ahead to plan poses, scenes, composition and mood',
