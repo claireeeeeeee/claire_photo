@@ -536,3 +536,7 @@ body.modal-open{overflow:hidden}
 .addon-price{margin:0;color:var(--muted);font-size:14px}
 .addon-note{margin:6px 0 0}
 .addon-note:empty{display:none}
+
+/* 首页叠照片的 z-index 只在取景框里比，不要盖住导航和手机目录 */
+.vf-frame,.deck{isolation:isolate}
+.nav{z-index:60}
