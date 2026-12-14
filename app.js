@@ -141,7 +141,7 @@ $('#enquiryForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.t
  const contact=String(f.get('contact')||'').trim();if(!contact){toast('请留下联系方式');e.target.elements.contact.focus();return}const email=String(f.get('email')||'').trim();
  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
  if(editingCode){try{await guestCall('revise',{code:editingCode,enquiry,contact,email});const c=editingCode;stopEditing();toast('已保存修改');$('#guestCode').value=c;location.hash='#myshoot';await loadGuest(c)}catch(err){toast(err.message)}finally{btn.disabled=false}return}
- try{const r=await guestCall('enquire',{enquiry,contact,email});rememberCode(r.code);$('#enquiryCode').textContent=r.code;$('#enquiryNote').textContent=r.mailed?`回执已发到 ${email}`:'记好密钥，用它在「我的拍摄订单」看回复';$('#enquiryResult').classList.remove('hidden');$('#enquiryResult').scrollIntoView({behavior:'smooth',block:'center'})}
+ try{const r=await guestCall('enquire',{enquiry,contact,email});rememberCode(r.code);$('#enquiryCode').textContent=r.code;$('#enquiryNote').textContent=r.mailed?`回执已发到 ${email}，没收到看看垃圾箱`:'记好密钥，用它在「我的拍摄订单」看回复';$('#enquiryResult').classList.remove('hidden');$('#enquiryResult').scrollIntoView({behavior:'smooth',block:'center'})}
  catch(err){toast(err.message)}finally{btn.disabled=false}};
 let editingCode=null;
 function dropBar(){const x=$('#editingBar');if(x)x.parentNode.removeChild(x)}

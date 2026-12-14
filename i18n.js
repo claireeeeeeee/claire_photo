@@ -147,6 +147,7 @@
   // ---------- 带数字的固定句式 ----------
   var hrs = function (n) { return n + (n === '1' ? ' hr' : ' hrs'); };
   var P = [
+    [/^回执已发到 (.+)，没收到看看垃圾箱$/, function (m) { return 'Receipt sent to ' + m[1] + '. Not there? Check spam.'; }],
     [/^样片 (\d+)$/, function (m) { return 'Samples ' + m[1]; }],
     [/^(\d+) 件$/, function (m) { return m[1] + (m[1] === '1' ? ' item' : ' items'); }],
     [/^第 (\d+) 张$/, function (m) { return 'Photo ' + m[1]; }],
