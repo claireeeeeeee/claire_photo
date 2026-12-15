@@ -318,8 +318,11 @@ function renderAddons(){const ef=$('#enquiryForm');if(ef&&!ef.dataset.est){ef.da
   mkWant={};cnt.querySelectorAll('[data-mkn]').forEach(s=>s.onchange=syncMk);syncMk()};
  const setMakeup=v=>{const on={};String(v||'').split(' + ').forEach(p=>{const m=p.match(/^(.+?)(?: × (\d+))?$/);if(m)on[m[1]]=Number(m[2])||1});$$('[data-makeup]').forEach(b=>b.classList.toggle('active',b.dataset.makeup in on));mkWant=on;mkKey='';drawCounts();syncMk();setTimeout(renderEstimate,0)};
  $$('[data-makeup]').forEach(b=>b.onclick=()=>{b.classList.toggle('active');drawCounts();syncMk()});window.__mkCounts=drawCounts;const none=$('[data-mk-none]');if(none)none.onclick=()=>{$$('[data-makeup]').forEach(b=>b.classList.remove('active'));drawCounts();syncMk()};
- const rs=$('#rideSelect'),pk=$('#pickupInput');const rideNote=()=>{const on=rs.value!=='不需要';pk.classList.toggle('hidden',!on);$('#rideNote').textContent=on&&ride?ridePrice(ride,rs.value):''};
- if(rs){rs.onchange=()=>{rideNote();if(rs.value!=='不需要')pk.focus()};rideNote()}
+ const rs=$('#rideSelect'),pk=$('#pickupInput'),rc=$('#rideChips');
+ if(rc&&rs){rc.innerHTML=[...rs.options].map(o=>`<button type="button" class="chip" data-ride="${safe(o.value)}">${safe(o.value)}</button>`).join('');
+  $$('[data-ride]').forEach(b=>b.onclick=()=>{rs.value=b.dataset.ride;rs.dispatchEvent(new Event('change',{bubbles:true}))})}
+ const rideNote=()=>{const on=rs.value!=='不需要';pk.classList.add('hidden');$$('[data-ride]').forEach(b=>b.classList.toggle('active',b.dataset.ride===rs.value));$('#rideNote').textContent=on&&ride?ridePrice(ride,rs.value):''};
+ if(rs){rs.onchange=()=>rideNote();rideNote()}
  const ps=$('#packageSelect');if(ps&&box)ps.addEventListener('change',()=>{if(ps.value.startsWith('不拍照')&&hid.value==='不需要'&&mk.length)setMakeup(mk[0].name)});
  const list=$('#addonList');if(list)list.innerHTML=mk.map(m=>`<div class="svc-item"><h3>${safe(m.name)}</h3><div class="who-row">${whoHTML(m.by)}</div><p class="addon-price">${addonPrice(m)}</p></div>`).join('')+(ride?`<div class="svc-item"><h3>${safe(ride.name||'接送')}</h3><div class="who-row">${whoHTML(ride.by)}</div><p class="addon-price">${ridePrice(ride)}</p></div>`:'');
  window.__setMakeup=setMakeup;window.__rideNote=rideNote}
