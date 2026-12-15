@@ -249,13 +249,13 @@ const TYPE_FOR={1:['Cos','JK / Lolita / 汉服','日常写真','生日 / 毕业'
 const NO_SHOOT_TYPE='只约化妆 / 造型';
 function filterTypes(){const s=$('#enquiryForm select[name=type]');if(!s)return;const fld=s.closest('.field');
  const list=flow.ppl==='none'?[NO_SHOOT_TYPE]:(TYPE_FOR[flow.ppl]||TYPE_ALL),key=list.join('|');if(s.dataset.k===key)return;s.dataset.k=key;
- const cur=s.value;s.innerHTML=list.map(t=>`<option>${safe(t)}</option>`).join('');s.value=list.includes(cur)?cur:list[0];
+ const cur=s.value;s.innerHTML=list.map(t=>`<option>${safe(t)}</option>`).join('');s.value=list[0];
  fld&&fld.classList.toggle('hidden',flow.ppl==='none');if(s.value!=='其他')$('#typeOther')?.classList.add('hidden');s.dispatchEvent(new Event('change'))}
 function renderFlow(){const ps=$('#packageSelect');if(!ps)return;
  $$('[data-ppl]').forEach(b=>b.classList.toggle('active',String(flow.ppl)===b.dataset.ppl));$$('[data-sh]').forEach(b=>b.classList.toggle('active',String(flow.sh)===b.dataset.sh));
  $('#shooterField').classList.toggle('hidden',flow.ppl==='none');$('#peopleInput').value=typeof flow.ppl==='number'?flow.ppl:1;
  let ks=[];if(typeof flow.ppl==='number'&&(flow.sh===1||flow.sh===2)){const g=flowSeries(flow.ppl);ks=g?g.packages.filter(k=>Number(k.shooters)===flow.sh):[]}
- if(ks.length===1)flow.pv=PKG_V(ks[0]);else if(!ks.some(k=>PKG_V(k)===flow.pv))flow.pv='';
+ if(ks.length===1)flow.pv=PKG_V(ks[0]);else if(!ks.some(k=>PKG_V(k)===flow.pv)){const d=ks.find(k=>k.sub!=='体验');flow.pv=d?PKG_V(d):''}
  $('#pkgField').classList.toggle('hidden',!ks.length);
  $('#pkgPick').innerHTML=ks.map(k=>`<button type="button" class="pick-pkg${PKG_V(k)===flow.pv?' on':''}" data-pv="${safe(PKG_V(k))}"><span class="pp-top"><b>${safe(k.name)}</b>${k.sub?`<span class="pp-sub">${safe(k.sub)}</span>`:''}<span class="pp-price">$${safe(k.price)} / ${safe(k.hours)}h</span></span>${k.fit?`<small>${safe(k.fit)}</small>`:''}</button>`).join('');
  $$('[data-pv]').forEach(b=>b.onclick=()=>{flow.pv=b.dataset.pv;renderFlow()});
