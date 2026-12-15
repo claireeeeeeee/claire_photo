@@ -255,7 +255,7 @@ function renderFlow(){const ps=$('#packageSelect');if(!ps)return;
  $$('[data-ppl]').forEach(b=>b.classList.toggle('active',String(flow.ppl)===b.dataset.ppl));$$('[data-sh]').forEach(b=>b.classList.toggle('active',String(flow.sh)===b.dataset.sh));
  $('#shooterField').classList.toggle('hidden',flow.ppl==='none');$('#peopleInput').value=typeof flow.ppl==='number'?flow.ppl:1;
  let ks=[];if(typeof flow.ppl==='number'&&(flow.sh===1||flow.sh===2)){const g=flowSeries(flow.ppl);ks=g?g.packages.filter(k=>Number(k.shooters)===flow.sh):[]}
- if(ks.length===1)flow.pv=PKG_V(ks[0]);else if(!ks.some(k=>PKG_V(k)===flow.pv)){const d=ks.find(k=>k.sub!=='体验');flow.pv=d?PKG_V(d):''}
+ if(ks.length===1)flow.pv=PKG_V(ks[0]);else if(!ks.some(k=>PKG_V(k)===flow.pv))flow.pv=ks.length?PKG_V(ks[0]):''
  $('#pkgField').classList.toggle('hidden',!ks.length);
  $('#pkgPick').innerHTML=ks.map(k=>`<button type="button" class="pick-pkg${PKG_V(k)===flow.pv?' on':''}" data-pv="${safe(PKG_V(k))}"><span class="pp-top"><b>${safe(k.name)}</b>${k.sub?`<span class="pp-sub">${safe(k.sub)}</span>`:''}<span class="pp-price">$${safe(k.price)} / ${safe(k.hours)}h</span></span>${k.fit?`<small>${safe(k.fit)}</small>`:''}</button>`).join('');
  $$('[data-pv]').forEach(b=>b.onclick=()=>{flow.pv=b.dataset.pv;renderFlow()});
