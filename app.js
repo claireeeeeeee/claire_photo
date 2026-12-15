@@ -155,7 +155,7 @@ function startEditing(e){const q=e.enquiry||{},f=$('#enquiryForm'),el=f.elements
  selected=new Set(items.filter(i=>(q.items||[]).includes(i.name)).map(i=>i.id));try{localStorage.setItem('claire_selected',JSON.stringify([...selected]))}catch{}updateSelected();
  dropBar();f.insertAdjacentHTML('afterbegin',`<div id="editingBar" class="editing-bar">正在修改 <b>${safe(e.code)}</b><button type="button" class="textbtn" id="stopEdit">不改了</button></div>`);$('#stopEdit').onclick=()=>{stopEditing();location.hash='#myshoot'};
  f.querySelector('[type=submit]').textContent='保存修改';location.hash='#booking';if(el.date.value)$('#enquiryDate').onchange()}
-$('#copyEnquiry').onclick=()=>navigator.clipboard.writeText($('#enquiryCode').textContent).then(()=>toast('密钥已复制'));$('#copyWechat').onclick=()=>navigator.clipboard.writeText($('#wechatId').textContent).then(()=>toast('微信号已复制'));
+$('#copyEnquiry').onclick=()=>navigator.clipboard.writeText($('#enquiryCode').textContent).then(()=>toast('密钥已复制'));
 $('#openEnquiry').onclick=()=>{$('#guestCode').value=$('#enquiryCode').textContent;location.hash='#myshoot';$('#lookupBtn').click()};
 function weatherSummary(d,i){const code=d.weather_code?.[i]??-1,rain=d.precipitation_probability_max?.[i]??0,wind=d.wind_speed_10m_max?.[i]??0,hi=d.temperature_2m_max?.[i],lo=d.temperature_2m_min?.[i];
 const thunder=code>=95,wetCode=(code>=51&&code<=67)||(code>=80&&code<=82),snow=(code>=71&&code<=77)||code===85||code===86;
