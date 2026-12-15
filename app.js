@@ -302,9 +302,9 @@ function renderEstimate(){const box=$('#estimate'),f=$('#enquiryForm');if(!box||
  if(rv!=='不需要'&&ride.price!=null){rows.push([`${ride.name||'接送'}（起）`,ride.price]);if(ride.from)from=true}
  if(help&&rv.includes(help.name)&&k)rows.push([`${help.name} × ${k.hours}h`,help.price*k.hours]);
  if(!rows.length){box.classList.add('hidden');return}
- const total=rows.reduce((s,r)=>s+r[1],0);
+ const total=rows.reduce((s,r)=>s+r[1],0),dep=Math.round(total*(Number(site.deposit)||0.3));
  box.classList.remove('hidden');
- box.innerHTML=`<h3>预估费用</h3><dl>${rows.map(r=>`<div><dt>${safe(r[0])}</dt><dd>$${r[1]}</dd></div>`).join('')}</dl><p class="est-total">$${total}${from?' 起':''}</p>${k?'':'<p class="small muted">套餐还没选</p>'}`}
+ box.innerHTML=`<h3>预估费用</h3><dl>${rows.map(r=>`<div><dt>${safe(r[0])}</dt><dd>$${r[1]}</dd></div>`).join('')}</dl><p class="est-total">$${total}${from?' 起':''}</p><dl class="est-pay"><div><dt>定金（30%）</dt><dd>$${dep}</dd></div><div><dt>尾款</dt><dd>$${total-dep}${from?' 起':''}</dd></div></dl>${k?'':'<p class="small muted">套餐还没选</p>'}`}
 function renderAddons(){const ef=$('#enquiryForm');if(ef&&!ef.dataset.est){ef.dataset.est=1;['click','change','input'].forEach(t=>ef.addEventListener(t,()=>setTimeout(renderEstimate,0)))}setTimeout(renderEstimate,0);const ad=site.addons||{},mk=ad.makeup||[],ride=ad.ride;
  // 化妆、造型分开勾选；存成一个字符串（「化妆 + 造型」/「不需要」），数据库和函数不用改
  const box=$('#makeupChips'),hid=$('#makeupInput');

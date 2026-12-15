@@ -42,6 +42,7 @@ h3 .by-title{margin-left:8px;vertical-align:middle;font-size:12px;padding:3px 8p
 .estimate dl{margin:0}
 .estimate dl div{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0;color:var(--muted)}
 .estimate dd{margin:0;font-weight:600;color:var(--ink)}
+.est-pay{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}.est-pay div{display:flex;justify-content:space-between;gap:12px}.est-pay dd{margin:0;font-weight:700}
 .est-total{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);text-align:right;font-size:24px;font-weight:800;color:var(--accent)}
 .wechat-box{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
 .recent-codes{margin-top:12px;align-items:center}.recent-codes .chip{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em}
