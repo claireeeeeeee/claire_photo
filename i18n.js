@@ -39,7 +39,7 @@
 
     // 地点 / 相册
     '樱花': 'Cherry blossoms', '温室': 'Greenhouse', '温室花园': 'Wintergardens', '城市': 'City', '城市公园': 'City park', '海边': 'Seaside',
-    '火山口': 'Crater', '日落': 'Sunset', '公园': 'Park', '室内写真': 'Indoor portraits', '咖啡厅': 'Café', '室内': 'Indoor', '写真': 'Portraits',
+    '火山口': 'Crater', '日落': 'Sunset', '公园': 'Park', '室内写真': 'Indoor portraits', '圣诞写真': 'Christmas portraits', '圣诞': 'Christmas', '咖啡厅': 'Café', '室内': 'Indoor', '写真': 'Portraits',
     '室内场景': 'Indoor scenes', '暂时还没有公开相册。': 'No public albums yet.', '把这个相册加入拍摄咨询': 'Add this album to my enquiry',
     '已加入参考相册': 'Added as a reference album', '示例': 'Sample',
 

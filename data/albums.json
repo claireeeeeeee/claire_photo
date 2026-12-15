@@ -364,5 +364,24 @@
     ],
     "published": true,
     "by": "yuting"
+  },
+  {
+    "id": "xmas-01",
+    "title": "圣诞写真",
+    "category": "写真",
+    "tags": [
+      "圣诞",
+      "室内",
+      "花束",
+      "氛围感"
+    ],
+    "description": "",
+    "cover": "assets/portfolio/xmas-01/01.webp",
+    "images": [
+      "assets/portfolio/xmas-01/01.webp",
+      "assets/portfolio/xmas-01/02.webp"
+    ],
+    "published": true,
+    "by": "xilanhua"
   }
 ]
