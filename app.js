@@ -242,6 +242,15 @@ const camIcon='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true
 const PKG_V=k=>`${k.name} · $${k.price}/${k.hours}h`,NO_SHOOT='不拍照，只约化妆 / 造型',UNSURE='还没想好';
 const flow={ppl:null,sh:null,pv:''};
 const flowSeries=n=>(site.series||[]).find(g=>g.id===(n===1?'solo':n===2?'duo':'group'));
+const TYPE_ALL=['Cos随拍 / 正片','CP向 / 双人','Cos团片','委托跟拍','漫展','JK / Lolita / 汉服','日常写真','生日 / 毕业','情侣 / 闺蜜','其他'];
+const TYPE_FOR={1:['Cos随拍 / 正片','漫展','JK / Lolita / 汉服','日常写真','生日 / 毕业','其他'],
+ 2:['CP向 / 双人','委托跟拍','Cos随拍 / 正片','漫展','JK / Lolita / 汉服','日常写真','生日 / 毕业','情侣 / 闺蜜','其他'],
+ 3:['Cos团片','漫展','JK / Lolita / 汉服','日常写真','生日 / 毕业','其他']};TYPE_FOR[4]=TYPE_FOR[3];
+const NO_SHOOT_TYPE='只约化妆 / 造型';
+function filterTypes(){const s=$('#enquiryForm select[name=type]');if(!s)return;const fld=s.closest('.field');
+ const list=flow.ppl==='none'?[NO_SHOOT_TYPE]:(TYPE_FOR[flow.ppl]||TYPE_ALL),key=list.join('|');if(s.dataset.k===key)return;s.dataset.k=key;
+ const cur=s.value;s.innerHTML=list.map(t=>`<option>${safe(t)}</option>`).join('');s.value=list.includes(cur)?cur:list[0];
+ fld&&fld.classList.toggle('hidden',flow.ppl==='none');if(s.value!=='其他')$('#typeOther')?.classList.add('hidden');s.dispatchEvent(new Event('change'))}
 function renderFlow(){const ps=$('#packageSelect');if(!ps)return;
  $$('[data-ppl]').forEach(b=>b.classList.toggle('active',String(flow.ppl)===b.dataset.ppl));$$('[data-sh]').forEach(b=>b.classList.toggle('active',String(flow.sh)===b.dataset.sh));
  $('#shooterField').classList.toggle('hidden',flow.ppl==='none');$('#peopleInput').value=typeof flow.ppl==='number'?flow.ppl:1;
@@ -250,7 +259,7 @@ function renderFlow(){const ps=$('#packageSelect');if(!ps)return;
  $('#pkgField').classList.toggle('hidden',!ks.length);
  $('#pkgPick').innerHTML=ks.map(k=>`<button type="button" class="pick-pkg${PKG_V(k)===flow.pv?' on':''}" data-pv="${safe(PKG_V(k))}"><span class="pp-top"><b>${safe(k.name)}</b>${k.sub?`<span class="pp-sub">${safe(k.sub)}</span>`:''}<span class="pp-price">$${safe(k.price)} / ${safe(k.hours)}h</span></span>${k.fit?`<small>${safe(k.fit)}</small>`:''}</button>`).join('');
  $$('[data-pv]').forEach(b=>b.onclick=()=>{flow.pv=b.dataset.pv;renderFlow()});
- const v=flow.ppl==='none'?NO_SHOOT:(flow.pv||UNSURE);if(ps.value!==v){ps.value=v;ps.dispatchEvent(new Event('change'))}}
+ const v=flow.ppl==='none'?NO_SHOOT:(flow.pv||UNSURE);if(ps.value!==v){ps.value=v;ps.dispatchEvent(new Event('change'))}filterTypes()}
 function setFlow(pv,people){pv=String(pv||'');if(pv===NO_SHOOT||pv.startsWith('不拍照')){flow.ppl='none';flow.sh=null;flow.pv='';return renderFlow()}
  const g=(site.series||[]).find(s=>s.packages.some(k=>PKG_V(k)===pv));
  if(g){const k=g.packages.find(x=>PKG_V(x)===pv);flow.ppl=g.id==='solo'?1:g.id==='duo'?2:(Number(people)>=4?4:3);flow.sh=Number(k.shooters)||1;flow.pv=pv}
