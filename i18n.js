@@ -50,7 +50,7 @@
 
     // 约拍单
     '拍摄类型': 'Shoot type', '其他拍摄类型': 'Other shoot type', '想拍什么': 'What would you like to shoot?',
-    'Cos随拍 / 正片': 'Cosplay (casual / full shoot)', 'CP向 / 双人': 'CP / duo', 'Cos团片': 'Cosplay group', '委托跟拍': 'Commissioned follow-along',
+    'Cos': 'Cosplay', 'CP向 / 双人': 'CP / duo', 'Cos团片': 'Cosplay group', '委托跟拍': 'Commissioned follow-along',
     'JK / Lolita / 汉服': 'JK / Lolita / Hanfu', '生日 / 毕业': 'Birthday / graduation', '情侣 / 闺蜜': 'Couples / besties',
     '喜欢的风格': 'Preferred style', '清新自然': 'Fresh & natural', '氛围感': 'Atmospheric', '电影感': 'Cinematic', '明亮活泼': 'Bright & lively',
     '暗调情绪': 'Dark & moody', '梦幻唯美': 'Dreamy', '故事感': 'Story-driven', '其他风格': 'Other style', '想要什么风格': 'What style would you like?',

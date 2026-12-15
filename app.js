@@ -242,9 +242,9 @@ const camIcon='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true
 const PKG_V=k=>`${k.name} · $${k.price}/${k.hours}h`,NO_SHOOT='不拍照，只约化妆 / 造型',UNSURE='还没想好';
 const flow={ppl:null,sh:null,pv:''};
 const flowSeries=n=>(site.series||[]).find(g=>g.id===(n===1?'solo':n===2?'duo':'group'));
-const TYPE_ALL=['Cos随拍 / 正片','CP向 / 双人','Cos团片','委托跟拍','JK / Lolita / 汉服','日常写真','生日 / 毕业','情侣 / 闺蜜','其他'];
-const TYPE_FOR={1:['Cos随拍 / 正片','JK / Lolita / 汉服','日常写真','生日 / 毕业','其他'],
- 2:['CP向 / 双人','委托跟拍','Cos随拍 / 正片','JK / Lolita / 汉服','日常写真','生日 / 毕业','情侣 / 闺蜜','其他'],
+const TYPE_ALL=['Cos','CP向 / 双人','Cos团片','委托跟拍','JK / Lolita / 汉服','日常写真','生日 / 毕业','情侣 / 闺蜜','其他'];
+const TYPE_FOR={1:['Cos','JK / Lolita / 汉服','日常写真','生日 / 毕业','其他'],
+ 2:['CP向 / 双人','委托跟拍','Cos','JK / Lolita / 汉服','日常写真','生日 / 毕业','情侣 / 闺蜜','其他'],
  3:['Cos团片','JK / Lolita / 汉服','日常写真','生日 / 毕业','其他']};TYPE_FOR[4]=TYPE_FOR[3];
 const NO_SHOOT_TYPE='只约化妆 / 造型';
 function filterTypes(){const s=$('#enquiryForm select[name=type]');if(!s)return;const fld=s.closest('.field');
