@@ -72,3 +72,18 @@ h3 .by-title{margin-left:8px;vertical-align:middle;font-size:12px;padding:3px 8p
 .pick-pkg small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
 #enquiryForm .side{position:static;margin:0 0 18px}
 .mk-count select{margin-left:8px}
+
+/* 日期空的时候给提示 */
+.date-pick{position:relative;display:block;margin-bottom:10px}.date-pick input{width:100%;min-height:48px;-webkit-appearance:none;appearance:none;text-align:left}
+.date-pick .date-ph{display:none;position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
+.date-pick.empty .date-ph{display:block}.date-pick.empty input{color:transparent}.date-pick.empty input::-webkit-datetime-edit{color:transparent}
+/* 气泡按下去会弹 */
+@media (prefers-reduced-motion:no-preference){
+ .chip{transition:transform .15s ease}.chip:active{transform:scale(.9)}
+ .chip.active{animation:chip-pop .28s ease}
+ @keyframes chip-pop{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+}
+/* 提交成功的小纸屑 */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100}
+.confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:confetti-fall linear forwards}
+@keyframes confetti-fall{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
