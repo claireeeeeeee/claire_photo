@@ -257,7 +257,7 @@ function setFlow(pv,people){pv=String(pv||'');if(pv===NO_SHOOT||pv.startsWith('�
  else{const n=Number(people);flow.ppl=n>=1&&n<=4?n:null;flow.sh=flow.ppl?'unsure':null;flow.pv=''}renderFlow()}
 function initFlow(){const pc=$('#pplChips'),sc=$('#shooterChips');if(!pc||!sc)return;
  pc.innerHTML=[['1','1 人'],['2','2 人'],['3','3 人'],['4','4 人'],['none',NO_SHOOT]].map(([v,t])=>`<button type="button" class="chip" data-ppl="${v}">${safe(t)}</button>`).join('');
- sc.innerHTML=[['1','1 位（单机位）'],['2','2 位（双机位）'],['unsure',UNSURE]].map(([v,t])=>`<button type="button" class="chip" data-sh="${v}">${safe(t)}</button>`).join('');
+ sc.innerHTML=[['1','1 位（单机位）'],['2','2 位（双机位）']].map(([v,t])=>`<button type="button" class="chip" data-sh="${v}">${safe(t)}</button>`).join('');
  $$('[data-ppl]').forEach(b=>b.onclick=()=>{const v=b.dataset.ppl;flow.ppl=v==='none'?'none':Number(v);renderFlow()});
  $$('[data-sh]').forEach(b=>b.onclick=()=>{const v=b.dataset.sh;flow.sh=v==='unsure'?'unsure':Number(v);renderFlow()});
  renderFlow()}
