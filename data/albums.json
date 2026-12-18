@@ -383,5 +383,59 @@
     ],
     "published": true,
     "by": "xilanhua"
+  },
+  {
+    "id": "hanfu-02",
+    "title": "汉服 · 室内",
+    "category": "汉服",
+    "tags": [
+      "汉服",
+      "古风",
+      "室内",
+      "楼梯"
+    ],
+    "description": "",
+    "cover": "assets/portfolio/hanfu-02/01.webp",
+    "images": [
+      "assets/portfolio/hanfu-02/01.webp",
+      "assets/portfolio/hanfu-02/02.webp",
+      "assets/portfolio/hanfu-02/03.webp"
+    ],
+    "published": true,
+    "by": "xixi"
+  },
+  {
+    "id": "hanfu-03",
+    "title": "汉服 · 室外",
+    "category": "汉服",
+    "tags": [
+      "汉服",
+      "古风",
+      "室外"
+    ],
+    "description": "",
+    "cover": "assets/portfolio/hanfu-03/01.webp",
+    "images": [
+      "assets/portfolio/hanfu-03/01.webp",
+      "assets/portfolio/hanfu-03/02.webp"
+    ],
+    "published": true,
+    "by": "xixi"
+  },
+  {
+    "id": "cos-guofeng-01",
+    "title": "古风 Cos",
+    "category": "Cos",
+    "tags": [
+      "古风",
+      "室内"
+    ],
+    "description": "",
+    "cover": "assets/portfolio/cos-guofeng-01/01.webp",
+    "images": [
+      "assets/portfolio/cos-guofeng-01/01.webp"
+    ],
+    "published": true,
+    "by": "xixi"
   }
 ]
