@@ -458,6 +458,8 @@ body.modal-open{overflow:hidden}
 .tag-chip.on{background:var(--blush);color:#fff;border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
 .tag-chip.on::before{content:"✓ "}
 .tag-clear{font-size:13px;text-decoration:underline}
+.tag-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-basis:100%}
+.tag-row .tag-filter-label{min-width:2.6em}
 .empty-note{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 .album-meta{margin:6px 0 0;font-size:15px}
 .album-meta span{font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}

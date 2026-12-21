@@ -21,15 +21,25 @@ function renderByFilter(){const box=$('#byFilter');if(!box)return;const ps=peopl
 if(ps.length<2&&curBy==='全部'){box.innerHTML='';return}
 box.innerHTML=[{id:'全部',mark:'全部'},...ps].map(q=>`<button type="button" class="by-btn${curBy===q.id?' on':''}" data-by="${safe(q.id)}" aria-pressed="${curBy===q.id}"${q.color?` style="--c:${safe(q.color)}"`:''}>${q.color?'<i></i>':''}${safe(q.id==='全部'?'全部':q.mark)}</button>`).join('');
 box.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>{curBy=b.dataset.by;renderByFilter();renderAlbums()})}
-const aTags=a=>[...String(a.character||'').split(/\s*·\s*/).filter(Boolean),...(a.tags||[])];const aChar=a=>String(a.character||'').split(/\s*·\s*/).filter(Boolean);const tagLis=a=>aTags(a).map(t=>`<li${aChar(a).includes(t)?' class="hero-char"':''}>${safe(t)}</li>`).join('');
-function renderAlbumTags(){const box=$('#albumTags');if(!box)return;const all=[...new Set(albums.filter(a=>a.published!==false&&!a.spot).flatMap(aTags))];
-if(!all.length){box.innerHTML='';return}
-box.innerHTML=`<span class="tag-filter-label">标签</span>${all.map(t=>`<button type="button" class="tag-chip${albumTags.has(t)?' on':''}" data-atag="${safe(t)}" aria-pressed="${albumTags.has(t)}">${safe(t)}</button>`).join('')}${albumTags.size?'<button type="button" class="textbtn tag-clear" data-atag-clear>清除</button>':''}`;
+// 作品集标签：固定三组，筛选按这三组显示；每张图可用 photo_tags 单独标（没写就用相册 tags）
+const TAG_GROUPS=[['类型',['Cos','写真','汉服','毕业照','情侣','妆面']],['场景',['室内','室外','漫展']],['风格',['日常感','氛围感','古风','抓拍','站姐视角']]];
+const ATAG_ORDER=TAG_GROUPS.flatMap(g=>g[1]),tagRank=t=>{const i=ATAG_ORDER.indexOf(t);return i<0?99:i};
+const aPics=a=>[a.cover,...(a.images||[])].filter((p,i,arr)=>p&&arr.indexOf(p)===i);
+const pTags=(a,p)=>(a.photo_tags||{})[p]||a.tags||[];
+const plainTags=(a,p)=>(p?[...pTags(a,p)]:[...new Set(aPics(a).length?aPics(a).flatMap(x=>pTags(a,x)):(a.tags||[]))]).sort((x,y)=>tagRank(x)-tagRank(y));
+const aChar=(a,p)=>String((p&&(a.photo_character||{})[p])||a.character||'').split(/\s*·\s*/).filter(Boolean);
+const aTags=(a,p)=>[...aChar(a,p),...plainTags(a,p)];const tagLis=(a,p)=>{const c=aChar(a,p);return aTags(a,p).map(t=>`<li${c.includes(t)?' class="hero-char"':''}>${safe(t)}</li>`).join('')};
+const picMatch=(a,p)=>(!albumTags.size||pTags(a,p).some(t=>albumTags.has(t)))&&(curBy==='全部'||byOf(a,p)===curBy);
+function renderAlbumTags(){const box=$('#albumTags');if(!box)return;const used=new Set(albums.filter(a=>a.published!==false&&!a.spot).flatMap(a=>plainTags(a)));
+if(!used.size){box.innerHTML='';return}
+const chip=t=>`<button type="button" class="tag-chip${albumTags.has(t)?' on':''}" data-atag="${safe(t)}" aria-pressed="${albumTags.has(t)}">${safe(t)}</button>`;
+const rows=[...TAG_GROUPS,['其他',[...used].filter(t=>!ATAG_ORDER.includes(t))]].map(([g,ts])=>{const l=ts.filter(t=>used.has(t));return l.length?`<div class="tag-row"><span class="tag-filter-label">${g}</span>${l.map(chip).join('')}</div>`:''}).join('');
+box.innerHTML=`${rows}${albumTags.size?'<button type="button" class="textbtn tag-clear" data-atag-clear>清除</button>':''}`;
 box.querySelectorAll('[data-atag]').forEach(b=>b.onclick=()=>{const t=b.dataset.atag;albumTags.has(t)?albumTags.delete(t):albumTags.add(t);renderAlbumTags();renderAlbums()});
 const c=box.querySelector('[data-atag-clear]');if(c)c.onclick=()=>{albumTags.clear();renderAlbumTags();renderAlbums()};syncToggle('albumTags',albumTags.size)}
 // 相册里收藏的图排前面（按收藏顺序），其余保持原顺序；有收藏时封面也就是第一张收藏
 const favFirst=l=>{const f=favs.filter(p=>l.includes(p));return [...f,...l.filter(p=>!f.includes(p))]};
-const albumPagerHTML=a=>{const l=favFirst([a.cover,...(a.images||[])].filter((p,i,arr)=>p&&arr.indexOf(p)===i).filter(p=>curBy==='全部'||byOf(a,p)===curBy));if(!l.length)return makePhoto('',a.category||'PORTFOLIO');
+const albumPagerHTML=a=>{const l=favFirst(aPics(a).filter(p=>picMatch(a,p)));if(!l.length)return makePhoto('',a.category||'PORTFOLIO');
 const many=l.length>1,bys=l.map(p=>byOf(a,p)||'');return `<div class="album-pager" data-bys="${safe(bys.join('|'))}" data-paths="${safe(l.join('|'))}">${byChip(bys[0],'by-chip ap-by')}${canFav()?`<button type="button" class="ap-fav${favs.includes(l[0])?' on':''}" aria-label="收藏到首页轮播" aria-pressed="${favs.includes(l[0])}">${favs.includes(l[0])?'★':'☆'}</button>`:''}<div class="ap-track">${l.map((p,i)=>`<img src="${safe(p)}" alt="${safe(a.title)}"${i?' loading="lazy"':''}>`).join('')}</div>${many?`<button type="button" class="ap-btn prev" data-ap="-1" aria-label="上一张" hidden>‹</button><button type="button" class="ap-btn next" data-ap="1" aria-label="下一张">›</button><span class="ap-count">1/${l.length}</span>`:''}</div>`};
 // 相册卡片翻页：箭头翻、手机左右滑；点箭头不打开相册
 function albumPagers(){$$('#portfolioGrid .album-pager img').forEach(panWide);$$('#portfolioGrid .album-pager').forEach(pg=>{const tr=pg.querySelector('.ap-track'),n=tr.children.length;const paths=(pg.dataset.paths||'').split('|'),fb=pg.querySelector('.ap-fav');const favCur=()=>tr.clientWidth?Math.round(tr.scrollLeft/tr.clientWidth):0;
@@ -42,7 +52,7 @@ pg.querySelectorAll('[data-ap]').forEach(b=>b.onclick=e=>{e.stopPropagation();co
 // 横图放在竖卡片里：左右慢慢平移，整张都能看到（减少动态效果时不动）
 function panWide(img){const go=()=>{if(img.naturalWidth>img.naturalHeight*1.05)img.classList.add('pan-wide')};img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true})}
 const calmMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function renderAlbums(category='全部'){let list=albums.filter(a=>a.published!==false&&!a.spot&&(category==='全部'||a.category===category)&&(!albumTags.size||aTags(a).some(t=>albumTags.has(t)))&&(curBy==='全部'||albumBys(a).includes(curBy)));$('#portfolioGrid').innerHTML=list.map(a=>`<article class="tile" data-album="${safe(a.id)}">${albumPagerHTML(a)}<h3>${safe(a.title)}${albumBys(a).map(id=>byChip(id,'by-chip by-title')).join('')}</h3><p>${safe(a.category)} · ${a.images?.length||0} 张</p>${aTags(a).length?`<ul class="tags album-tags">${tagLis(a)}</ul>`:''}</article>`).join('')||'<p>暂时还没有公开相册。</p>';albumPagers()}
+function renderAlbums(category='全部'){let list=albums.filter(a=>a.published!==false&&!a.spot&&(category==='全部'||a.category===category)&&(!aPics(a).length?(!albumTags.size&&curBy==='全部'):aPics(a).some(p=>picMatch(a,p))));$('#portfolioGrid').innerHTML=list.map(a=>`<article class="tile" data-album="${safe(a.id)}">${albumPagerHTML(a)}<h3>${safe(a.title)}${albumBys(a).map(id=>byChip(id,'by-chip by-title')).join('')}</h3><p>${safe(a.category)} · ${a.images?.length||0} 张</p>${aTags(a).length?`<ul class="tags album-tags">${tagLis(a)}</ul>`:''}</article>`).join('')||'<p>暂时还没有公开相册。</p>';albumPagers()}
 function showAlbum(id){let a=albums.find(x=>x.id===id);if(!a)return;$('#albumDetail').classList.remove('hidden');$('#albumDetail').innerHTML=`<button class="btn outline" id="closeAlbum">收起</button><h2>${safe(a.title)}</h2>${aTags(a).length?`<ul class="tags album-tags">${tagLis(a)}</ul>`:''}${a.description?`<p>${safe(a.description)}</p>`:''}<div class="three">${(a.images?.length?a.images:['','','']).map((p,i)=>makePhoto(p,'PHOTO '+(i+1))).join('')}</div><button class="btn outline" id="referenceAlbum">把这个相册加入拍摄咨询</button>`;$('#closeAlbum').onclick=()=>$('#albumDetail').classList.add('hidden');$('#referenceAlbum').onclick=()=>{sessionStorage.setItem('claireAlbum',a.title);location.hash='#booking';toast('已加入参考相册')}}
 function openItem(id){const a=items.find(x=>x.id===id);if(!a)return;closeItem(true);
 const pics=(a.images&&a.images.length?a.images:[a.image]).filter(Boolean),shots=(a.shots||[]).filter(Boolean);
@@ -92,7 +102,7 @@ const imgs=[...box.children],N=imgs.length,pad=n=>String(n).padStart(2,'0'),calm
 // 第 d 张（0 = 最前面）的位置：后面两张往上露一点边，再后面的藏起来
 const POS=[{y:0,scale:1,rotation:0,autoAlpha:1},{y:-11,scale:.94,rotation:2.5,autoAlpha:1},{y:-21,scale:.88,rotation:-2.5,autoAlpha:1},{y:-21,scale:.88,rotation:-2.5,autoAlpha:0}];
 const at=d=>POS[Math.min(d,3)],place=(anim)=>imgs.forEach((im,i)=>{const d=(i-k+N)%N;im.style.zIndex=N-d;anim?gsap.to(im,{...at(d),duration:.45,ease:'power3.out',delay:d*.04,overwrite:'auto'}):gsap.set(im,at(d))});
-const label=()=>cnt.textContent=`${pad(k+1)}/${pad(N)}`;const tagBox=$('#home .hero-text .tags'),tagHTML=()=>(list[k][3]&&personOf(list[k][3])?`<li class="by-li">${byChip(list[k][3])}</li>`:'')+tagLis(list[k][2]);const setTags=anim=>{if(!tagBox)return;const html=tagHTML();if(!anim||!window.gsap||calm){tagBox.innerHTML=html;return}gsap.to(tagBox.children,{y:-8,autoAlpha:0,duration:.16,stagger:.02,ease:'power1.in',overwrite:true,onComplete:()=>{tagBox.innerHTML=html;gsap.from(tagBox.children,{y:-22,autoAlpha:0,duration:.5,ease:'bounce.out',stagger:.05})}})};
+const label=()=>cnt.textContent=`${pad(k+1)}/${pad(N)}`;const tagBox=$('#home .hero-text .tags'),tagHTML=()=>(list[k][3]&&personOf(list[k][3])?`<li class="by-li">${byChip(list[k][3])}</li>`:'')+tagLis(list[k][2],list[k][0]);const setTags=anim=>{if(!tagBox)return;const html=tagHTML();if(!anim||!window.gsap||calm){tagBox.innerHTML=html;return}gsap.to(tagBox.children,{y:-8,autoAlpha:0,duration:.16,stagger:.02,ease:'power1.in',overwrite:true,onComplete:()=>{tagBox.innerHTML=html;gsap.from(tagBox.children,{y:-22,autoAlpha:0,duration:.5,ease:'bounce.out',stagger:.05})}})};
 if(deck){box.classList.add('deck');place(false)}
 const show=()=>{if(N<2||busy)return;const out=imgs[k];k=(k+1)%N;label();setTags(true);
 if(!deck){out.classList.remove('on');imgs[k].classList.add('on');return}
@@ -104,9 +114,9 @@ const tick=()=>{clearInterval(timer);if(calm||N<2)return;timer=setInterval(()=>{
 setTags(false);f.addEventListener('click',()=>{show();tick()});f.style.cursor=N>1?'pointer':'';tick()}
 // 首页「拍什么」：按标签把作品集照片分到格子里，各自轮播（错开时间）
 function panelSlides(){const pub=albums.filter(a=>a.published!==false&&!a.spot&&a.category!=='妆面'&&(a.images||[]).length);
-const isCos=a=>!!a.character||aTags(a).some(t=>/cos/i.test(t)),isLife=a=>!isCos(a)&&aTags(a).some(t=>/写真/.test(t));
-const mix=arr=>{const pools=arr.map(a=>a.images.slice()),out=[];while(pools.some(p=>p.length))pools.forEach(p=>p.length&&out.push(p.shift()));return out};
-const groups={p1:mix(pub.filter(isCos)),p2:mix(pub.filter(isLife))};const calm=calmMotion();
+const isCos=(a,p)=>!!aChar(a,p).length||pTags(a,p).some(t=>/cos/i.test(t)),isLife=(a,p)=>!isCos(a,p)&&pTags(a,p).some(t=>/写真/.test(t));
+const mix=lists=>{const pools=lists.map(l=>l.slice()),out=[];while(pools.some(p=>p.length))pools.forEach(p=>p.length&&out.push(p.shift()));return out};
+const groups={p1:mix(pub.map(a=>a.images.filter(p=>isCos(a,p)))),p2:mix(pub.map(a=>a.images.filter(p=>isLife(a,p))))};const calm=calmMotion();
 Object.entries(groups).forEach(([cls,list],n)=>{const ph=$(`#home .panels .${cls} .ph`);if(!ph||!list.length)return;
 ph.classList.remove('tone');ph.classList.add('ph-slides');ph.innerHTML=list.map((p,i)=>`<img src="${safe(p)}" alt=""${i?' loading="lazy"':''}${i?'':' class="on"'}>`).join('');
 const imgs=[...ph.children];if(imgs.length<2||calm)return;let k=0;
