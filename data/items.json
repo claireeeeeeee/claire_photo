@@ -760,5 +760,36 @@
     "shots": [],
     "platform": "",
     "available": true
+  },
+  {
+    "id": "orange-soda-y2k-top-skirt-set",
+    "name": "橘子汽水 y2k 套装",
+    "name_en": "Orange soda Y2K set",
+    "subcategory": "日常服装",
+    "subcategory_en": "Everyday wear",
+    "type": "斜肩上衣 + 格纹蛋糕裙 + 亮钻腰带",
+    "type_en": "Off-shoulder top + plaid tiered skirt + rhinestone belt",
+    "color": "橙色 + 橙白格纹",
+    "color_en": "Orange + orange-white plaid",
+    "size": "XL（参考体重 115–130 斤）· 裙长 33–35cm",
+    "size_en": "XL (approx. 57–65 kg) · skirt length 33–35cm",
+    "description": "橙色甜辣 y2k，元气活力感",
+    "description_en": "Sweet-and-spicy orange Y2K, bright and energetic",
+    "category": "服装",
+    "suitable_for": [
+      "日常写真",
+      "情侣闺蜜",
+      "生日"
+    ],
+    "image": "assets/wardrobe/orange-soda-y2k-top-skirt-set/product-1.webp",
+    "images": [
+      "assets/wardrobe/orange-soda-y2k-top-skirt-set/product-1.webp"
+    ],
+    "imageSample": false,
+    "look": "",
+    "lookSample": false,
+    "shots": [],
+    "platform": "小红书",
+    "available": true
   }
 ]
